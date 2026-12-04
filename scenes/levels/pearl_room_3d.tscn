@@ -1,0 +1,704 @@
+[gd_scene format=3 uid="uid://b36020yl0iiat"]
+
+[ext_resource type="Script" path="res://scripts/levels/pearl_room_3d.gd" id="1_room"]
+[ext_resource type="PackedScene" path="res://scenes/player/steven_3d.tscn" id="2_steven"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="3_dialogue"]
+[ext_resource type="PackedScene" path="res://scenes/levels/rising_stairs.tscn" id="5_stairs"]
+[ext_resource type="PackedScene" path="res://scenes/levels/swinging_axe.tscn" id="6_axe"]
+[ext_resource type="PackedScene" path="res://scenes/levels/pearl_celebration.tscn" id="7_celebration"]
+[ext_resource type="PackedScene" path="res://scenes/levels/path_puzzle_tile.tscn" id="8_tile"]
+[ext_resource type="PackedScene" path="res://scenes/ui/health_bar.tscn" id="9_health"]
+[ext_resource type="PackedScene" path="res://scenes/levels/donut_pickup.tscn" id="10_donut"]
+[ext_resource type="PackedScene" path="res://scenes/levels/gem_pickup.tscn" id="11_gem"]
+
+[sub_resource type="Environment" id="Environment_pearl"]
+background_mode = 1
+background_color = Color(0.16, 0.29, 0.36, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.78, 0.88, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 2
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.85
+fog_enabled = true
+fog_light_color = Color(0.3, 0.5, 0.6, 1)
+fog_density = 0.008
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor"]
+albedo_color = Color(0.24, 0.36, 0.44, 1)
+metallic = 0.1
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="Mat_wall"]
+albedo_color = Color(0.2, 0.32, 0.4, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_wall_panel"]
+albedo_color = Color(0.3, 0.48, 0.57, 1)
+metallic = 0.2
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_ceiling"]
+albedo_color = Color(0.14, 0.24, 0.31, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_platform"]
+albedo_color = Color(0.36, 0.52, 0.6, 1)
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_line"]
+albedo_color = Color(0.35, 0.9, 1, 1)
+emission_enabled = true
+emission = Color(0.3, 0.85, 1, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_door"]
+albedo_color = Color(0.42, 0.6, 0.68, 1)
+metallic = 0.4
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_chevron"]
+albedo_color = Color(0.45, 0.95, 1, 1)
+emission_enabled = true
+emission = Color(0.35, 0.9, 1, 1)
+emission_energy_multiplier = 2.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_indicator"]
+albedo_color = Color(1, 0.72, 0.25, 1)
+emission_enabled = true
+emission = Color(1, 0.62, 0.18, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="StandardMaterial3D" id="Mat_portal"]
+albedo_color = Color(1, 0.95, 0.6, 1)
+emission_enabled = true
+emission = Color(1, 0.9, 0.45, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_void_door"]
+albedo_color = Color(0, 0, 0, 1)
+emission_enabled = true
+emission = Color(0, 0, 0, 1)
+roughness = 1.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_blocker"]
+size = Vector3(2.8, 4, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_top"]
+size = Vector3(6, 2.4, 2.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_threshold"]
+size = Vector3(2.8, 2.4, 2.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_indicator"]
+material = SubResource("Mat_indicator")
+size = Vector3(0.9, 0.3, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_chevron"]
+material = SubResource("Mat_chevron")
+size = Vector3(1.5, 0.12, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_portal"]
+material = SubResource("Mat_portal")
+size = Vector3(2.6, 4, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_door_void"]
+material = SubResource("Mat_void_door")
+size = Vector3(2.7, 3.9, 0.06)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_hud"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.04, 0.12, 0.18, 0.82)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.35, 0.9, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="PearlRoom3D" type="Node3D" uid="1559758153"]
+script = ExtResource("1_room")
+next_room_path = "res://scenes/levels/garnet_room_3d.tscn"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." uid="1997489789"]
+environment = SubResource("Environment_pearl")
+
+[node name="Sun" type="DirectionalLight3D" parent="." uid="1591397114"]
+editor_description = "Iluminación final: luz cenital limpia + acentos turquesa."
+transform = Transform3D(0.9396926, -0.30198583, 0.16056873, 0, 0.4694716, 0.88294756, -0.34202012, -0.8296993, 0.441159, 0, 0, 0)
+light_color = Color(0.82, 0.94, 1, 1)
+light_energy = 0.65
+shadow_enabled = true
+
+[node name="PuzzleLight" type="OmniLight3D" parent="." uid="985239043"]
+position = Vector3(0, 6, 0)
+light_color = Color(0.3, 0.9, 1, 1)
+light_energy = 1.6
+omni_range = 12.0
+
+[node name="TopLight" type="OmniLight3D" parent="." uid="2027569451"]
+position = Vector3(0, 8, -11.5)
+light_color = Color(0.55, 0.78, 1, 1)
+light_energy = 1.8
+omni_range = 12.0
+
+[node name="Architecture" type="Node3D" parent="." uid="1749986810"]
+editor_description = "Suelo continuo desde la entrada hasta la pared del fondo: sin foso, sin reja y sin hueco bajo la escalera."
+
+[node name="MainFloor" type="CSGBox3D" parent="Architecture"]
+editor_description = "Una sola losa plana (cara superior en y=0). La escalera emerge de ella sin dejar hueco."
+position = Vector3(0, -0.5, -2.75)
+use_collision = true
+collision_mask = 0
+size = Vector3(10, 1, 22.5)
+material = SubResource("Mat_floor")
+
+[node name="LeftWall" type="CSGBox3D" parent="Architecture"]
+position = Vector3(-5.5, 6.5, -2.75)
+use_collision = true
+collision_mask = 0
+size = Vector3(1, 13, 22.5)
+material = SubResource("Mat_wall")
+
+[node name="RightWall" type="CSGBox3D" parent="Architecture"]
+position = Vector3(5.5, 6.5, -2.75)
+use_collision = true
+collision_mask = 0
+size = Vector3(1, 13, 22.5)
+material = SubResource("Mat_wall")
+
+[node name="FrontWall" type="CSGBox3D" parent="Architecture"]
+position = Vector3(0, 6.5, 9)
+use_collision = true
+collision_mask = 0
+size = Vector3(12, 13, 1)
+material = SubResource("Mat_wall")
+
+[node name="BackWall" type="CSGCombiner3D" parent="Architecture"]
+editor_description = "Pared del fondo inmediatamente detrás del descanso de la escalera; hueco solo para la puerta."
+use_collision = true
+collision_mask = 0
+
+[node name="Wall" type="CSGBox3D" parent="Architecture/BackWall"]
+position = Vector3(0, 6.5, -14.5)
+size = Vector3(12, 13, 1)
+material = SubResource("Mat_wall")
+
+[node name="Opening" type="CSGBox3D" parent="Architecture/BackWall"]
+position = Vector3(0, 6, -14.5)
+operation = 2
+size = Vector3(2.8, 4, 1.4)
+material = SubResource("Mat_wall")
+
+[node name="Ceiling" type="CSGBox3D" parent="Architecture"]
+position = Vector3(0, 12, -2.75)
+use_collision = true
+collision_mask = 0
+size = Vector3(12, 1, 22.5)
+material = SubResource("Mat_ceiling")
+
+[node name="UpperLanding" type="CSGBox3D" parent="Architecture"]
+editor_description = "Descanso mínimo (1,3 m) entre el último escalón y la puerta final; ocupa todo el ancho como los peldaños."
+position = Vector3(0, 3.77, -13.35)
+use_collision = true
+collision_mask = 0
+size = Vector3(10, 0.4, 1.5)
+material = SubResource("Mat_platform")
+
+[node name="WallPanels" type="Node3D" parent="Architecture"]
+editor_description = "Paneles verticales decorativos; reemplazar por los relieves definitivos."
+
+[node name="LP1" type="CSGBox3D" parent="Architecture/WallPanels"]
+position = Vector3(-4.94, 5, 4)
+size = Vector3(0.12, 8, 1.6)
+material = SubResource("Mat_wall_panel")
+
+[node name="LP2" type="CSGBox3D" parent="Architecture/WallPanels"]
+position = Vector3(-4.94, 5, 1)
+size = Vector3(0.12, 8, 1.6)
+material = SubResource("Mat_wall_panel")
+
+[node name="LP3" type="CSGBox3D" parent="Architecture/WallPanels"]
+position = Vector3(-4.94, 5, -2)
+size = Vector3(0.12, 8, 1.6)
+material = SubResource("Mat_wall_panel")
+
+[node name="LP4" type="CSGBox3D" parent="Architecture/WallPanels"]
+position = Vector3(-4.94, 5, -5)
+size = Vector3(0.12, 8, 1.6)
+material = SubResource("Mat_wall_panel")
+
+[node name="LP5" type="CSGBox3D" parent="Architecture/WallPanels"]
+position = Vector3(-4.94, 5, -8)
+size = Vector3(0.12, 8, 1.6)
+material = SubResource("Mat_wall_panel")
+
+[node name="LP6" type="CSGBox3D" parent="Architecture/WallPanels"]
+position = Vector3(-4.94, 5, -11)
+size = Vector3(0.12, 8, 1.6)
+material = SubResource("Mat_wall_panel")
+
+[node name="RP1" type="CSGBox3D" parent="Architecture/WallPanels"]
+position = Vector3(4.94, 5, 4)
+size = Vector3(0.12, 8, 1.6)
+material = SubResource("Mat_wall_panel")
+
+[node name="RP2" type="CSGBox3D" parent="Architecture/WallPanels"]
+position = Vector3(4.94, 5, 1)
+size = Vector3(0.12, 8, 1.6)
+material = SubResource("Mat_wall_panel")
+
+[node name="RP3" type="CSGBox3D" parent="Architecture/WallPanels"]
+position = Vector3(4.94, 5, -2)
+size = Vector3(0.12, 8, 1.6)
+material = SubResource("Mat_wall_panel")
+
+[node name="RP4" type="CSGBox3D" parent="Architecture/WallPanels"]
+position = Vector3(4.94, 5, -5)
+size = Vector3(0.12, 8, 1.6)
+material = SubResource("Mat_wall_panel")
+
+[node name="RP5" type="CSGBox3D" parent="Architecture/WallPanels"]
+position = Vector3(4.94, 5, -8)
+size = Vector3(0.12, 8, 1.6)
+material = SubResource("Mat_wall_panel")
+
+[node name="RP6" type="CSGBox3D" parent="Architecture/WallPanels"]
+position = Vector3(4.94, 5, -11)
+size = Vector3(0.12, 8, 1.6)
+material = SubResource("Mat_wall_panel")
+
+[node name="SpawnPoint" type="Marker3D" parent="."]
+position = Vector3(0, 0, 5.2)
+
+[node name="StairsRespawn" type="Marker3D" parent="."]
+editor_description = "Checkpoint al resolver el camino: pie de la escalera."
+position = Vector3(0, 0, -4.5)
+
+[node name="Puzzle" type="Node3D" parent="."]
+editor_description = "Aviso de error y repetición periódica de la pista de la baldosa actual."
+
+[node name="ErrorPlayer" type="AudioStreamPlayer" parent="Puzzle"]
+editor_description = "Zumbido al pisar fuera de secuencia; asignar audio final en 'error_stream'."
+
+[node name="HintTimer" type="Timer" parent="Puzzle"]
+wait_time = 1.8
+one_shot = false
+autostart = false
+
+[node name="PathTiles" type="Node3D" parent="."]
+editor_description = "Matriz 5x5 de baldosas individuales. path_index=-1 son señuelos; el camino va delante/izquierda/derecha."
+
+[node name="Tile_0_0" parent="PathTiles" instance=ExtResource("8_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.44, 0, 3)
+grid_row = 0
+grid_col = 0
+path_index = -1
+note_index = 0
+
+[node name="Tile_0_1" parent="PathTiles" instance=ExtResource("8_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.72, 0, 3)
+grid_row = 0
+grid_col = 1
+path_index = -1
+note_index = 1
+
+[node name="Tile_0_2" parent="PathTiles" instance=ExtResource("8_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+grid_row = 0
+grid_col = 2
+path_index = 0
+note_index = 0
+
+[node name="Tile_0_3" parent="PathTiles" instance=ExtResource("8_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.72, 0, 3)
+grid_row = 0
+grid_col = 3
+path_index = -1
+note_index = 3
+
+[node name="Tile_0_4" parent="PathTiles" instance=ExtResource("8_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.44, 0, 3)
+grid_row = 0
+grid_col = 4
+path_index = -1
+note_index = 0
+
+[node name="Tile_1_0" parent="PathTiles" instance=ExtResource("8_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.44, 0, 1.28)
+grid_row = 1
+grid_col = 0
+path_index = -1
+note_index = 1
+
+[node name="Tile_1_1" parent="PathTiles" instance=ExtResource("8_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.72, 0, 1.28)
+grid_row = 1
+grid_col = 1
+path_index = 2
+note_index = 2
+
+[node name="Tile_1_2" parent="PathTiles" instance=ExtResource("8_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.28)
+grid_row = 1
+grid_col = 2
+path_index = 1
+note_index = 1
+
+[node name="Tile_1_3" parent="PathTiles" instance=ExtResource("8_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.72, 0, 1.28)
+grid_row = 1
+grid_col = 3
+path_index = -1
+note_index = 0
+
+[node name="Tile_1_4" parent="PathTiles" instance=ExtResource("8_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.44, 0, 1.28)
+grid_row = 1
+grid_col = 4
+path_index = -1
+note_index = 1
+
+[node name="Tile_2_0" parent="PathTiles" instance=ExtResource("8_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.44, 0, -0.44)
+grid_row = 2
+grid_col = 0
+path_index = -1
+note_index = 2
+
+[node name="Tile_2_1" parent="PathTiles" instance=ExtResource("8_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.72, 0, -0.44)
+grid_row = 2
+grid_col = 1
+path_index = 3
+note_index = 3
+
+[node name="Tile_2_2" parent="PathTiles" instance=ExtResource("8_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.44)
+grid_row = 2
+grid_col = 2
+path_index = 4
+note_index = 0
+
+[node name="Tile_2_3" parent="PathTiles" instance=ExtResource("8_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.72, 0, -0.44)
+grid_row = 2
+grid_col = 3
+path_index = -1
+note_index = 1
+
+[node name="Tile_2_4" parent="PathTiles" instance=ExtResource("8_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.44, 0, -0.44)
+grid_row = 2
+grid_col = 4
+path_index = -1
+note_index = 2
+
+[node name="Tile_3_0" parent="PathTiles" instance=ExtResource("8_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.44, 0, -2.16)
+grid_row = 3
+grid_col = 0
+path_index = -1
+note_index = 3
+
+[node name="Tile_3_1" parent="PathTiles" instance=ExtResource("8_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.72, 0, -2.16)
+grid_row = 3
+grid_col = 1
+path_index = -1
+note_index = 0
+
+[node name="Tile_3_2" parent="PathTiles" instance=ExtResource("8_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.16)
+grid_row = 3
+grid_col = 2
+path_index = 5
+note_index = 1
+
+[node name="Tile_3_3" parent="PathTiles" instance=ExtResource("8_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.72, 0, -2.16)
+grid_row = 3
+grid_col = 3
+path_index = 6
+note_index = 2
+
+[node name="Tile_3_4" parent="PathTiles" instance=ExtResource("8_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.44, 0, -2.16)
+grid_row = 3
+grid_col = 4
+path_index = -1
+note_index = 3
+
+[node name="Tile_4_0" parent="PathTiles" instance=ExtResource("8_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.44, 0, -3.88)
+grid_row = 4
+grid_col = 0
+path_index = -1
+note_index = 0
+
+[node name="Tile_4_1" parent="PathTiles" instance=ExtResource("8_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.72, 0, -3.88)
+grid_row = 4
+grid_col = 1
+path_index = -1
+note_index = 1
+
+[node name="Tile_4_2" parent="PathTiles" instance=ExtResource("8_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.88)
+grid_row = 4
+grid_col = 2
+path_index = 8
+note_index = 0
+
+[node name="Tile_4_3" parent="PathTiles" instance=ExtResource("8_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.72, 0, -3.88)
+grid_row = 4
+grid_col = 3
+path_index = 7
+note_index = 3
+
+[node name="Tile_4_4" parent="PathTiles" instance=ExtResource("8_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.44, 0, -3.88)
+grid_row = 4
+grid_col = 4
+path_index = -1
+note_index = 2
+
+[node name="RisingStairs" parent="." instance=ExtResource("5_stairs")]
+editor_description = "Escalera hundida bajo el suelo continuo; emerge en cascada al completar el camino."
+position = Vector3(0, 0, -5)
+
+[node name="Hazards" type="Node3D" parent="."]
+editor_description = "Cuatro hachas pendulares que barren toda la escalera (rotación senoidal acotada en Z, nunca 360°)."
+
+[node name="Axe1" parent="Hazards" instance=ExtResource("6_axe")]
+editor_description = "Primeros escalones. Pivote en el techo y hoja a la altura de Steven."
+position = Vector3(0, 10.5, -5.6)
+period = 2.2
+amplitude_degrees = 30.0
+arm_length = 8.4
+damage = 5
+instant_retry = false
+phase = 0.0
+hidden_height = 0.0
+start_active = false
+
+[node name="Axe2" parent="Hazards" instance=ExtResource("6_axe")]
+editor_description = "Escalones centrales bajos, desfasada respecto a la primera."
+position = Vector3(0, 10.5, -7.6)
+period = 1.9
+amplitude_degrees = 32.0
+arm_length = 7.2
+damage = 5
+instant_retry = false
+phase = 0.3
+hidden_height = 0.0
+start_active = false
+
+[node name="Axe3" parent="Hazards" instance=ExtResource("6_axe")]
+editor_description = "Escalones centrales altos."
+position = Vector3(0, 10.5, -9.6)
+period = 2.1
+amplitude_degrees = 34.0
+arm_length = 6.0
+damage = 5
+instant_retry = false
+phase = 0.6
+hidden_height = 0.0
+start_active = false
+
+[node name="Axe4" parent="Hazards" instance=ExtResource("6_axe")]
+editor_description = "Último barrido antes del rellano de la puerta."
+position = Vector3(0, 10.5, -11.4)
+period = 1.8
+amplitude_degrees = 32.0
+arm_length = 5.2
+damage = 5
+instant_retry = false
+phase = 0.15
+hidden_height = 0.0
+start_active = false
+
+[node name="Exit" type="Node3D" parent="."]
+position = Vector3(0, 0, 1.3)
+physics_interpolation_mode = 2
+editor_description = "Puerta justo al terminar el último escalón, celebración y salida automática hacia Garnet."
+
+[node name="TopTrigger" type="Area3D" parent="Exit"]
+position = Vector3(0, 5, -13.2)
+collision_layer = 32
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Exit/TopTrigger"]
+shape = SubResource("BoxShape3D_top")
+
+[node name="TopRespawn" type="Marker3D" parent="Exit"]
+position = Vector3(0, 4, -13.5)
+
+[node name="DoorFrame" type="CSGCombiner3D" parent="Exit"]
+
+[node name="Outer" type="CSGBox3D" parent="Exit/DoorFrame"]
+position = Vector3(0, 6, -14.28)
+size = Vector3(3.6, 5, 0.3)
+material = SubResource("Mat_line")
+
+[node name="Inner" type="CSGBox3D" parent="Exit/DoorFrame"]
+position = Vector3(0, 6, -14.28)
+operation = 2
+size = Vector3(2.8, 4, 0.5)
+material = SubResource("Mat_line")
+
+[node name="ChevronLeft" type="MeshInstance3D" parent="Exit/DoorFrame"]
+transform = Transform3D(0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 0, 0, 0, 1, -0.55, 8.4, -14.05)
+mesh = SubResource("BoxMesh_chevron")
+
+[node name="ChevronRight" type="MeshInstance3D" parent="Exit/DoorFrame"]
+transform = Transform3D(0.7071068, -0.7071068, 0, 0.7071068, 0.7071068, 0, 0, 0, 1, 0.55, 8.4, -14.05)
+mesh = SubResource("BoxMesh_chevron")
+
+[node name="IndicatorGlow" type="MeshInstance3D" parent="Exit"]
+editor_description = "Indicador luminoso encima de la puerta: pasa a verde al abrirse."
+position = Vector3(0, 8.6, -14.05)
+mesh = SubResource("BoxMesh_indicator")
+surface_material_override/0 = SubResource("Mat_indicator")
+
+[node name="DoorHinge" type="Node3D" parent="Exit"]
+editor_description = "Bisagra izquierda: gira la puerta hacia la sala y deja ver el fondo negro."
+position = Vector3(-1.4, 6, -14.15)
+
+[node name="DoorPanel" type="CSGBox3D" parent="Exit/DoorHinge"]
+editor_description = "Puerta visual: se abre con un Tween al completar la cámara."
+position = Vector3(1.4, 0, 0)
+size = Vector3(2.8, 4, 0.25)
+material = SubResource("Mat_door")
+
+[node name="DoorBlocker" type="StaticBody3D" parent="Exit"]
+position = Vector3(0, 6, -14.35)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Exit/DoorBlocker"]
+shape = SubResource("BoxShape3D_blocker")
+
+[node name="GoalPortal" type="MeshInstance3D" parent="Exit"]
+editor_description = "Fondo negro justo tras la puerta: se ve al abrirse el portón."
+position = Vector3(0, 6, -14.45)
+mesh = SubResource("BoxMesh_door_void")
+
+[node name="StarBurst" type="GPUParticles3D" parent="Exit"]
+editor_description = "Estrellas amarillas que salen flotando hacia la sala al abrirse la puerta."
+position = Vector3(0, 6.3, -13.3)
+amount = 36
+lifetime = 1.8
+one_shot = true
+emitting = false
+
+[node name="ConfettiA" type="GPUParticles3D" parent="Exit"]
+editor_description = "Confeti amarillo. El material y la trayectoria se configuran en el controlador."
+position = Vector3(0, 6.1, -13.3)
+amount = 24
+lifetime = 2.1
+one_shot = true
+emitting = false
+
+[node name="ConfettiB" type="GPUParticles3D" parent="Exit"]
+editor_description = "Confeti cian. El material y la trayectoria se configuran en el controlador."
+position = Vector3(0, 6.3, -13.3)
+amount = 24
+lifetime = 2.1
+one_shot = true
+emitting = false
+
+[node name="ConfettiC" type="GPUParticles3D" parent="Exit"]
+editor_description = "Confeti rosa. El material y la trayectoria se configuran en el controlador."
+position = Vector3(0, 6.5, -13.3)
+amount = 24
+lifetime = 2.1
+one_shot = true
+emitting = false
+
+[node name="DoorLight" type="OmniLight3D" parent="Exit"]
+position = Vector3(0, 7.5, -13.5)
+light_color = Color(1, 0.9, 0.55, 1)
+light_energy = 1.5
+omni_range = 6.0
+
+[node name="ExitThreshold" type="Area3D" parent="Exit"]
+editor_description = "Salida automática: se activa al pisar el rellano de la puerta."
+position = Vector3(0, 5.2, -14.2)
+collision_layer = 32
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Exit/ExitThreshold"]
+shape = SubResource("BoxShape3D_threshold")
+
+[node name="Celebration" parent="Exit" instance=ExtResource("7_celebration")]
+editor_description = "Globos amarillos con estrella y serpentinas. Sustituir por modelos 3D finales."
+position = Vector3(0, 4, -13.4)
+
+[node name="ExitMarker" type="Marker3D" parent="Exit"]
+editor_description = "Salida del Cuarto de Perla hacia Garnet (Bloque 4)."
+position = Vector3(0, 4, -15)
+
+[node name="DonutEntry" parent="." instance=ExtResource("10_donut")]
+position = Vector3(3.2, 1.1, 5.8)
+pickup_id = "pearl_entry"
+
+[node name="DonutStairs" parent="." instance=ExtResource("10_donut")]
+position = Vector3(-3.6, 1.1, -4.9)
+pickup_id = "pearl_stairs"
+
+[node name="GemTop" parent="." instance=ExtResource("11_gem")]
+position = Vector3(2.2, 4.9, -13.35)
+pickup_id = "pearl_top"
+
+[node name="Steven3D" parent="." uid="371747860" instance=ExtResource("2_steven")]
+
+[node name="Hud" type="CanvasLayer" parent="." uid="1712455104"]
+
+[node name="Objective" type="PanelContainer" parent="Hud" uid="1233588987"]
+visible = false
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 640.0
+offset_bottom = 66.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_hud")
+
+[node name="ObjectiveLabel" type="Label" parent="Hud/Objective" uid="1580195734"]
+custom_minimum_size = Vector2(580, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.99, 1, 1)
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="HealthBar" parent="Hud" instance=ExtResource("9_health")]
+
+[node name="ToastLabel" type="Label" parent="Hud" uid="64724516"]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -280.0
+offset_top = 80.0
+offset_right = 280.0
+offset_bottom = 120.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.65, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.1, 0.16, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
+[node name="DialogueBox" parent="." uid="697916322" instance=ExtResource("3_dialogue")]
+
+[node name="Music" type="AudioStreamPlayer" parent="." uid="2093252599"]
+editor_description = "Asignar aquí el tema final de la Cámara de Perla."

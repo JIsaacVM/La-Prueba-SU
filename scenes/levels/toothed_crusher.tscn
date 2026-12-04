@@ -1,0 +1,165 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/toothed_crusher.gd" id="1_crusher"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_frame"]
+albedo_color = Color(0.2, 0.12, 0.1, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_head"]
+albedo_color = Color(0.38, 0.16, 0.12, 1)
+metallic = 0.6
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Mat_teeth"]
+albedo_color = Color(0.85, 0.8, 0.72, 1)
+metallic = 0.7
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_glow"]
+albedo_color = Color(1, 0.45, 0.15, 1)
+emission_enabled = true
+emission = Color(1, 0.4, 0.1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_head"]
+material = SubResource("Mat_head")
+size = Vector3(3.4, 1.2, 2.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_glow"]
+material = SubResource("Mat_glow")
+size = Vector3(3.5, 0.12, 2.5)
+
+[sub_resource type="CylinderMesh" id="CylMesh_rod"]
+material = SubResource("Mat_frame")
+top_radius = 0.25
+bottom_radius = 0.25
+height = 7.0
+radial_segments = 10
+
+[sub_resource type="PrismMesh" id="PrismMesh_tooth"]
+material = SubResource("Mat_teeth")
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_head"]
+size = Vector3(3.4, 1.7, 2.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hurt"]
+size = Vector3(3.2, 0.5, 2.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_zone"]
+size = Vector3(4.2, 3.0, 4.4)
+
+[node name="ToothedCrusher" type="Node3D"]
+script = ExtResource("1_crusher")
+
+[node name="Frame" type="Node3D" parent="."]
+editor_description = "Estructura del mazo. Arte final: modelo de piedra/metal con engranajes."
+
+[node name="PillarL" type="CSGBox3D" parent="Frame"]
+position = Vector3(-2.3, 3.6, 0)
+use_collision = true
+collision_mask = 0
+size = Vector3(0.6, 7.2, 0.9)
+material = SubResource("Mat_frame")
+
+[node name="PillarR" type="CSGBox3D" parent="Frame"]
+position = Vector3(2.3, 3.6, 0)
+use_collision = true
+collision_mask = 0
+size = Vector3(0.6, 7.2, 0.9)
+material = SubResource("Mat_frame")
+
+[node name="Beam" type="CSGBox3D" parent="Frame"]
+position = Vector3(0, 7.5, 0)
+use_collision = true
+collision_mask = 0
+size = Vector3(5.2, 0.7, 1.1)
+material = SubResource("Mat_frame")
+
+[node name="Head" type="AnimatableBody3D" parent="."]
+position = Vector3(0, 5, 0)
+collision_mask = 0
+editor_description = "Cabeza del mazo. Su origen está en las puntas de los dientes."
+
+[node name="Shape" type="CollisionShape3D" parent="Head"]
+position = Vector3(0, 0.85, 0)
+shape = SubResource("BoxShape3D_head")
+
+[node name="Mesh" type="MeshInstance3D" parent="Head"]
+position = Vector3(0, 1.1, 0)
+mesh = SubResource("BoxMesh_head")
+
+[node name="GlowBand" type="MeshInstance3D" parent="Head"]
+position = Vector3(0, 0.55, 0)
+mesh = SubResource("BoxMesh_glow")
+
+[node name="Rod" type="MeshInstance3D" parent="Head"]
+position = Vector3(0, 5.2, 0)
+mesh = SubResource("CylMesh_rod")
+
+[node name="Teeth" type="Node3D" parent="Head"]
+editor_description = "Dientes (placeholders) apuntando hacia abajo."
+
+[node name="T1" type="MeshInstance3D" parent="Head/Teeth"]
+position = Vector3(-1.3, 0.25, -0.6)
+rotation_degrees = Vector3(180, 0, 0)
+mesh = SubResource("PrismMesh_tooth")
+
+[node name="T2" type="MeshInstance3D" parent="Head/Teeth"]
+position = Vector3(-0.45, 0.25, -0.6)
+rotation_degrees = Vector3(180, 0, 0)
+mesh = SubResource("PrismMesh_tooth")
+
+[node name="T3" type="MeshInstance3D" parent="Head/Teeth"]
+position = Vector3(0.45, 0.25, -0.6)
+rotation_degrees = Vector3(180, 0, 0)
+mesh = SubResource("PrismMesh_tooth")
+
+[node name="T4" type="MeshInstance3D" parent="Head/Teeth"]
+position = Vector3(1.3, 0.25, -0.6)
+rotation_degrees = Vector3(180, 0, 0)
+mesh = SubResource("PrismMesh_tooth")
+
+[node name="T5" type="MeshInstance3D" parent="Head/Teeth"]
+position = Vector3(-1.3, 0.25, 0.6)
+rotation_degrees = Vector3(180, 0, 0)
+mesh = SubResource("PrismMesh_tooth")
+
+[node name="T6" type="MeshInstance3D" parent="Head/Teeth"]
+position = Vector3(-0.45, 0.25, 0.6)
+rotation_degrees = Vector3(180, 0, 0)
+mesh = SubResource("PrismMesh_tooth")
+
+[node name="T7" type="MeshInstance3D" parent="Head/Teeth"]
+position = Vector3(0.45, 0.25, 0.6)
+rotation_degrees = Vector3(180, 0, 0)
+mesh = SubResource("PrismMesh_tooth")
+
+[node name="T8" type="MeshInstance3D" parent="Head/Teeth"]
+position = Vector3(1.3, 0.25, 0.6)
+rotation_degrees = Vector3(180, 0, 0)
+mesh = SubResource("PrismMesh_tooth")
+
+[node name="Hurtbox" type="Area3D" parent="Head"]
+position = Vector3(0, 0.2, 0)
+collision_layer = 4
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Head/Hurtbox"]
+shape = SubResource("BoxShape3D_hurt")
+
+[node name="SlamSfx" type="AudioStreamPlayer3D" parent="Head"]
+
+[node name="StopSfx" type="AudioStreamPlayer3D" parent="Head"]
+
+[node name="SafetyZone" type="Area3D" parent="."]
+position = Vector3(0, 1.5, 0)
+collision_layer = 32
+collision_mask = 2
+monitorable = false
+editor_description = "Zona bajo el mazo: si Steven está aquí y el modo amañado está activo, el mazo no baja sobre él."
+
+[node name="Shape" type="CollisionShape3D" parent="SafetyZone"]
+shape = SubResource("BoxShape3D_zone")

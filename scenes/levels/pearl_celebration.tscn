@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b7ph643bi2e3y"]
+
+[ext_resource type="Script" path="res://scripts/levels/pearl_celebration.gd" id="1_celebration"]
+
+[node name="Celebration" type="Node3D"]
+script = ExtResource("1_celebration")
+balloon_count = 7
+balloon_color = Color(1, 0.86, 0.18, 1)
+star_color = Color(1, 0.97, 0.65, 1)
+streamer_color = Color(0.3, 0.85, 1, 1)
+
+[node name="Balloons" type="Node3D" parent="."]

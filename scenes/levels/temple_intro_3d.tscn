@@ -1,0 +1,621 @@
+[gd_scene format=3 uid="uid://3jqhyr4hrd8r"]
+
+[ext_resource type="Script" uid="uid://dq7watva6sldb" path="res://scripts/levels/temple_intro_3d.gd" id="1_temple"]
+[ext_resource type="PackedScene" path="res://scenes/player/steven_3d.tscn" id="2_steven"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="3_dialogue"]
+[ext_resource type="PackedScene" path="res://scenes/ui/health_bar.tscn" id="9_health"]
+
+[sub_resource type="Environment" id="Environment_temple"]
+background_mode = 1
+background_color = Color(0.36, 0.26, 0.42, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.85, 0.72, 0.9, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 2
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.9
+glow_bloom = 0.08
+fog_enabled = true
+fog_light_color = Color(0.75, 0.6, 0.8, 1)
+fog_density = 0.006
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor"]
+albedo_color = Color(0.86, 0.74, 0.72, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="Mat_ring_outer"]
+albedo_color = Color(0.95, 0.66, 0.72, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ring_inner"]
+albedo_color = Color(0.78, 0.66, 0.9, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_gold"]
+albedo_color = Color(1, 0.84, 0.45, 1)
+metallic = 0.6
+roughness = 0.35
+emission_enabled = true
+emission = Color(1, 0.8, 0.4, 1)
+emission_energy_multiplier = 0.25
+
+[sub_resource type="StandardMaterial3D" id="Mat_wall"]
+albedo_color = Color(0.86, 0.72, 0.84, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_band"]
+albedo_color = Color(0.6, 0.44, 0.64, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_pillar"]
+albedo_color = Color(0.94, 0.86, 0.92, 1)
+
+[sub_resource type="CylinderMesh" id="CylMesh_pillar"]
+material = SubResource("Mat_pillar")
+top_radius = 0.55
+bottom_radius = 0.6
+height = 11.0
+radial_segments = 12
+
+[sub_resource type="BoxMesh" id="BoxMesh_pillar_cap"]
+material = SubResource("Mat_gold")
+size = Vector3(1.6, 0.35, 1.6)
+
+[sub_resource type="CylinderShape3D" id="CylShape_pillar"]
+height = 11.0
+radius = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_crystal_pink"]
+transparency = 1
+albedo_color = Color(1, 0.6, 0.85, 0.85)
+emission_enabled = true
+emission = Color(1, 0.5, 0.8, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="PrismMesh" id="PrismMesh_crystal_pink"]
+material = SubResource("Mat_crystal_pink")
+size = Vector3(0.7, 1.4, 0.7)
+
+[sub_resource type="StandardMaterial3D" id="Mat_crystal_cyan"]
+transparency = 1
+albedo_color = Color(0.6, 0.9, 1, 0.85)
+emission_enabled = true
+emission = Color(0.5, 0.85, 1, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="PrismMesh" id="PrismMesh_crystal_cyan"]
+material = SubResource("Mat_crystal_cyan")
+size = Vector3(0.7, 1.4, 0.7)
+
+[sub_resource type="StandardMaterial3D" id="Mat_warp"]
+albedo_color = Color(0.86, 0.9, 0.97, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_warp_glow"]
+albedo_color = Color(0.6, 0.92, 1, 1)
+emission_enabled = true
+emission = Color(0.45, 0.9, 1, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_talk"]
+size = Vector3(9, 2.5, 4.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_door_frame"]
+albedo_color = Color(0.68, 0.52, 0.66, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_portal"]
+albedo_color = Color(0, 0, 0, 1)
+emission_enabled = true
+emission = Color(0, 0, 0.3764706, 1)
+emission_energy_multiplier = 13.78
+
+[sub_resource type="BoxMesh" id="BoxMesh_portal"]
+material = SubResource("Mat_portal")
+size = Vector3(4.2, 6, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_door_leaf"]
+albedo_color = Color(0.92, 0.78, 0.86, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_star"]
+albedo_color = Color(0.45, 0.36, 0.5, 1)
+emission_enabled = true
+emission = Color(1, 0.55, 0.82, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_gem_purple"]
+albedo_color = Color(0.69803923, 0.08235294, 1, 1)
+emission_enabled = true
+emission = Color(0.6509804, 0.050980393, 1, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_gem_purple"]
+material = SubResource("Mat_gem_purple")
+radius = 0.28
+height = 0.56
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7jpxo"]
+albedo_color = Color(0.91764706, 0.4509804, 1, 1)
+emission_enabled = true
+emission = Color(0.9607843, 0.4, 1, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_n0hs1"]
+material = SubResource("StandardMaterial3D_7jpxo")
+radius = 0.28
+height = 0.56
+
+[sub_resource type="StandardMaterial3D" id="Mat_gem_red"]
+albedo_color = Color(1, 0.3, 0.45, 1)
+emission_enabled = true
+emission = Color(1, 0.25, 0.4, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_gem_red"]
+material = SubResource("Mat_gem_red")
+radius = 0.28
+height = 0.56
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_quh8s"]
+albedo_color = Color(0.32642227, 0.5324067, 1, 1)
+emission_enabled = true
+emission = Color(0, 0, 0.9607843, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_28v8m"]
+material = SubResource("StandardMaterial3D_quh8s")
+radius = 0.28
+height = 0.56
+
+[sub_resource type="StandardMaterial3D" id="Mat_gem_cyan"]
+albedo_color = Color(0.6, 0.95, 1, 1)
+emission_enabled = true
+emission = Color(0.55, 0.95, 1, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_gem_cyan"]
+material = SubResource("Mat_gem_cyan")
+radius = 0.28
+height = 0.56
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_door"]
+size = Vector3(4.2, 2.5, 2.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_hud"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.13, 0.09, 0.22, 0.78)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.62, 0.82, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="TempleIntro3D" type="Node3D" unique_id=1057470969]
+script = ExtResource("1_temple")
+next_room_path = "res://scenes/levels/amethyst_room_3d.tscn"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=446849371]
+environment = SubResource("Environment_temple")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1686220202]
+editor_description = "Luz cálida principal. Iluminación final: luz que entra por la cúpula del Templo."
+transform = Transform3D(0.90630776, -0.3584006, 0.22395356, 0, 0.52991927, 0.8480481, -0.42261827, -0.76859254, 0.48026994, 0, 0, 0)
+light_color = Color(1, 0.92, 0.85, 1)
+light_energy = 0.55
+shadow_enabled = true
+
+[node name="AccentPink" type="OmniLight3D" parent="." unique_id=1591279660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 7, -2)
+light_color = Color(1, 0.6, 0.82, 1)
+light_energy = 2.0
+omni_range = 14.0
+
+[node name="AccentCyan" type="OmniLight3D" parent="." unique_id=2034963685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 7, -2)
+light_color = Color(0.55, 0.88, 1, 1)
+light_energy = 2.0
+omni_range = 14.0
+
+[node name="Architecture" type="Node3D" parent="." unique_id=1392730667]
+editor_description = "Graybox estilizado con CSG (use_collision, capa 'world'). Reemplazar por el modelo del interior del Templo."
+
+[node name="Floor" type="CSGBox3D" parent="Architecture" unique_id=1740885400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -1)
+use_collision = true
+collision_mask = 0
+size = Vector3(26, 1, 28)
+material = SubResource("Mat_floor")
+
+[node name="RingOuter" type="CSGCylinder3D" parent="Architecture" unique_id=682568556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -1)
+radius = 7.0
+height = 0.02
+sides = 48
+material = SubResource("Mat_ring_outer")
+
+[node name="RingInner" type="CSGCylinder3D" parent="Architecture" unique_id=1777906014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -1)
+radius = 5.4
+height = 0.02
+sides = 48
+material = SubResource("Mat_ring_inner")
+
+[node name="FloorStar" type="CSGPolygon3D" parent="Architecture" unique_id=394078110]
+editor_description = "Estrella dorada en el suelo, apuntando hacia la puerta."
+transform = Transform3D(3, 0, 0, 0, -1.3113416e-07, 1, 0, -3, -4.371139e-08, 0, 0.05, -1)
+polygon = PackedVector2Array(0, 1, 0.2575, 0.354, 0.951, 0.309, 0.416, -0.135, 0.5875, -0.809, 0, -0.4375, -0.5875, -0.809, -0.416, -0.135, -0.951, 0.309, -0.2575, 0.354)
+depth = 0.02
+material = SubResource("Mat_gold")
+
+[node name="BackWall" type="CSGBox3D" parent="Architecture" unique_id=1003167368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -14.5)
+use_collision = true
+collision_mask = 0
+size = Vector3(26, 13, 1)
+material = SubResource("Mat_wall")
+
+[node name="FrontWall" type="CSGBox3D" parent="Architecture" unique_id=1507070148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 12.5)
+use_collision = true
+collision_mask = 0
+size = Vector3(26, 13, 1)
+material = SubResource("Mat_wall")
+
+[node name="LeftWall" type="CSGBox3D" parent="Architecture" unique_id=1158384434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 5.5, -1)
+use_collision = true
+collision_mask = 0
+size = Vector3(1, 13, 28)
+material = SubResource("Mat_wall")
+
+[node name="RightWall" type="CSGBox3D" parent="Architecture" unique_id=864882743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 5.5, -1)
+use_collision = true
+collision_mask = 0
+size = Vector3(1, 13, 28)
+material = SubResource("Mat_wall")
+
+[node name="Ceiling" type="CSGBox3D" parent="Architecture" unique_id=1635004480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.5, -1)
+use_collision = true
+collision_mask = 0
+size = Vector3(26, 1, 28)
+material = SubResource("Mat_band")
+
+[node name="BandLeft" type="CSGBox3D" parent="Architecture" unique_id=693674221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.9, 0.8, -1)
+size = Vector3(0.25, 1.6, 26)
+material = SubResource("Mat_band")
+
+[node name="BandRight" type="CSGBox3D" parent="Architecture" unique_id=758940728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 0.8, -1)
+size = Vector3(0.25, 1.6, 26)
+material = SubResource("Mat_band")
+
+[node name="Pillars" type="Node3D" parent="Architecture" unique_id=1571508212]
+
+[node name="PillarL1" type="StaticBody3D" parent="Architecture/Pillars" unique_id=605968399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 5.5, -9)
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Architecture/Pillars/PillarL1" unique_id=974895606]
+mesh = SubResource("CylMesh_pillar")
+
+[node name="Base" type="MeshInstance3D" parent="Architecture/Pillars/PillarL1" unique_id=749272368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.3, 0)
+mesh = SubResource("BoxMesh_pillar_cap")
+
+[node name="Shape" type="CollisionShape3D" parent="Architecture/Pillars/PillarL1" unique_id=528644173]
+shape = SubResource("CylShape_pillar")
+
+[node name="PillarL2" type="StaticBody3D" parent="Architecture/Pillars" unique_id=1556213397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 5.5, -1)
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Architecture/Pillars/PillarL2" unique_id=1939174996]
+mesh = SubResource("CylMesh_pillar")
+
+[node name="Base" type="MeshInstance3D" parent="Architecture/Pillars/PillarL2" unique_id=1747432613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.3, 0)
+mesh = SubResource("BoxMesh_pillar_cap")
+
+[node name="Shape" type="CollisionShape3D" parent="Architecture/Pillars/PillarL2" unique_id=975731547]
+shape = SubResource("CylShape_pillar")
+
+[node name="PillarL3" type="StaticBody3D" parent="Architecture/Pillars" unique_id=1496267497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 5.5, 7)
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Architecture/Pillars/PillarL3" unique_id=1767494347]
+mesh = SubResource("CylMesh_pillar")
+
+[node name="Base" type="MeshInstance3D" parent="Architecture/Pillars/PillarL3" unique_id=8911573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.3, 0)
+mesh = SubResource("BoxMesh_pillar_cap")
+
+[node name="Shape" type="CollisionShape3D" parent="Architecture/Pillars/PillarL3" unique_id=806568290]
+shape = SubResource("CylShape_pillar")
+
+[node name="PillarR1" type="StaticBody3D" parent="Architecture/Pillars" unique_id=1307824285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 5.5, -9)
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Architecture/Pillars/PillarR1" unique_id=680490184]
+mesh = SubResource("CylMesh_pillar")
+
+[node name="Base" type="MeshInstance3D" parent="Architecture/Pillars/PillarR1" unique_id=422222232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.3, 0)
+mesh = SubResource("BoxMesh_pillar_cap")
+
+[node name="Shape" type="CollisionShape3D" parent="Architecture/Pillars/PillarR1" unique_id=900019603]
+shape = SubResource("CylShape_pillar")
+
+[node name="PillarR2" type="StaticBody3D" parent="Architecture/Pillars" unique_id=52934400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 5.5, -1)
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Architecture/Pillars/PillarR2" unique_id=980701369]
+mesh = SubResource("CylMesh_pillar")
+
+[node name="Base" type="MeshInstance3D" parent="Architecture/Pillars/PillarR2" unique_id=1614560308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.3, 0)
+mesh = SubResource("BoxMesh_pillar_cap")
+
+[node name="Shape" type="CollisionShape3D" parent="Architecture/Pillars/PillarR2" unique_id=815890296]
+shape = SubResource("CylShape_pillar")
+
+[node name="PillarR3" type="StaticBody3D" parent="Architecture/Pillars" unique_id=643200848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 5.5, 7)
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Architecture/Pillars/PillarR3" unique_id=1263145642]
+mesh = SubResource("CylMesh_pillar")
+
+[node name="Base" type="MeshInstance3D" parent="Architecture/Pillars/PillarR3" unique_id=1000967316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.3, 0)
+mesh = SubResource("BoxMesh_pillar_cap")
+
+[node name="Shape" type="CollisionShape3D" parent="Architecture/Pillars/PillarR3" unique_id=1529912402]
+shape = SubResource("CylShape_pillar")
+
+[node name="Crystals" type="Node3D" parent="Architecture" unique_id=2144191338]
+editor_description = "Cristales flotantes decorativos. Arte final: modelos + leve flotación animada."
+
+[node name="Crystal1" type="MeshInstance3D" parent="Architecture/Crystals" unique_id=794121117]
+transform = Transform3D(0.9396926, -2.990035e-08, -0.34202012, 0, -1, 8.742278e-08, -0.34202012, -8.2150535e-08, -0.9396926, -5, 9.5, -8)
+mesh = SubResource("PrismMesh_crystal_pink")
+
+[node name="Crystal2" type="MeshInstance3D" parent="Architecture/Crystals" unique_id=1305071501]
+transform = Transform3D(0.90630776, 3.6946464e-08, 0.42261827, 0, -1, 8.742278e-08, 0.42261827, -7.923194e-08, -0.90630776, 5, 9.8, -8)
+mesh = SubResource("PrismMesh_crystal_cyan")
+
+[node name="Crystal3" type="MeshInstance3D" parent="Architecture/Crystals" unique_id=1223980600]
+transform = Transform3D(0.70710677, -6.181724e-08, -0.70710677, 0, -1, 8.742278e-08, -0.70710677, -6.181724e-08, -0.70710677, -4, 10, 4)
+mesh = SubResource("PrismMesh_crystal_cyan")
+
+[node name="Crystal4" type="MeshInstance3D" parent="Architecture/Crystals" unique_id=1422791861]
+transform = Transform3D(0.9848077, -1.5180806e-08, -0.17364818, 0, -1, 8.742278e-08, -0.17364818, -8.609462e-08, -0.9848077, 4.5, 9.6, 4)
+mesh = SubResource("PrismMesh_crystal_pink")
+
+[node name="WarpPad" type="Node3D" parent="." unique_id=16215273]
+editor_description = "Plataforma de teletransporte (punto de inicio). Arte final: modelo + shader de luz al aparecer."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+
+[node name="Pad" type="CSGCylinder3D" parent="WarpPad" unique_id=1211448324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+use_collision = true
+collision_mask = 0
+radius = 1.8
+height = 0.25
+sides = 32
+material = SubResource("Mat_warp")
+
+[node name="Glow" type="CSGCylinder3D" parent="WarpPad" unique_id=1157104256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
+radius = 1.35
+height = 0.26
+sides = 32
+material = SubResource("Mat_warp_glow")
+
+[node name="Light" type="OmniLight3D" parent="WarpPad" unique_id=825980033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+light_color = Color(0.5, 0.9, 1, 1)
+light_energy = 1.2
+omni_range = 4.0
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1376783065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 8)
+
+[node name="Gems" type="Node3D" parent="." unique_id=1637833839]
+editor_description = "Zona de conversación del Templo: sin figuras de NPCs. Los retratos se muestran en DialogueBox."
+
+[node name="TalkArea" type="Area3D" parent="Gems" unique_id=1699467716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -2.2)
+collision_layer = 8
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Gems/TalkArea" unique_id=1661204489]
+shape = SubResource("BoxShape3D_talk")
+
+[node name="TalkPrompt" type="Label3D" parent="Gems" unique_id=254946882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, -3)
+visible = false
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 0.9, 0.45, 1)
+outline_modulate = Color(0.2, 0.08, 0.2, 1)
+text = "E: Hablar"
+font_size = 44
+
+[node name="TempleDoor" type="Node3D" parent="." unique_id=1981179324]
+physics_interpolation_mode = 2
+editor_description = "Puerta del Templo hacia el laberinto, detrás de las Gemas. Se ilumina y se abre con la advertencia de Garnet."
+
+[node name="Frame" type="CSGCombiner3D" parent="TempleDoor" unique_id=1612937279]
+use_collision = true
+collision_mask = 0
+
+[node name="Outer" type="CSGBox3D" parent="TempleDoor/Frame" unique_id=473022840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6461425, -13.6)
+size = Vector3(7.2, 9.292285, 1)
+material = SubResource("Mat_door_frame")
+
+[node name="Opening" type="CSGBox3D" parent="TempleDoor/Frame" unique_id=450750490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -12.314551)
+operation = 2
+size = Vector3(4.2, 6, 3.7708983)
+material = SubResource("Mat_door_frame")
+
+[node name="Trim" type="CSGBox3D" parent="TempleDoor/Frame" unique_id=435935701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.255829, -13.05)
+size = Vector3(7.6, 0.4, 0.2)
+material = SubResource("Mat_gold")
+
+[node name="Portal" type="MeshInstance3D" parent="TempleDoor" unique_id=1358475874]
+editor_description = "Luz del laberinto detrás de la puerta. Arte final: shader de portal metafísico."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -13.95)
+mesh = SubResource("BoxMesh_portal")
+surface_material_override/0 = SubResource("Mat_portal")
+
+[node name="LeafLeft" type="CSGBox3D" parent="TempleDoor" unique_id=81929637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 3, -13.6)
+size = Vector3(2.1, 6, 0.4)
+material = SubResource("Mat_door_leaf")
+
+[node name="LeafRight" type="CSGBox3D" parent="TempleDoor" unique_id=1619850531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 3, -13.6)
+size = Vector3(2.1, 6, 0.4)
+material = SubResource("Mat_door_leaf")
+
+[node name="Star" type="CSGPolygon3D" parent="TempleDoor" unique_id=1316274886]
+editor_description = "Estrella del Templo. Arte final: modelo + GPUParticles3D al activarse."
+transform = Transform3D(1.35, 0, 0, 0, 1.35, 0, 0, 0, 1, 0, 7.744483, -12.842047)
+polygon = PackedVector2Array(0, 1, 0.2575, 0.354, 0.951, 0.309, 0.416, -0.135, 0.5875, -0.809, 0, -0.4375, -0.5875, -0.809, -0.416, -0.135, -0.951, 0.309, -0.2575, 0.354)
+depth = 0.3
+material = SubResource("Mat_star")
+
+[node name="GemOrbs" type="Node3D" parent="TempleDoor" unique_id=1321298137]
+editor_description = "Gemas de la puerta (Amatista, Garnet, Perla)."
+
+[node name="Purple" type="MeshInstance3D" parent="TempleDoor/GemOrbs" unique_id=45619680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1756849, 8.168579, -12.875362)
+mesh = SubResource("SphereMesh_gem_purple")
+
+[node name="Pink" type="MeshInstance3D" parent="TempleDoor/GemOrbs" unique_id=1410636064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0002822876, 8.980949, -12.985554)
+mesh = SubResource("SphereMesh_n0hs1")
+
+[node name="Red" type="MeshInstance3D" parent="TempleDoor/GemOrbs" unique_id=574394655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8071189, 6.526417, -13)
+mesh = SubResource("SphereMesh_gem_red")
+
+[node name="Blue" type="MeshInstance3D" parent="TempleDoor/GemOrbs" unique_id=1095598915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8494723, 6.526417, -13)
+mesh = SubResource("SphereMesh_28v8m")
+
+[node name="Cyan" type="MeshInstance3D" parent="TempleDoor/GemOrbs" unique_id=647245579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1283789, 8.106884, -13.030682)
+mesh = SubResource("SphereMesh_gem_cyan")
+
+[node name="GemLights" type="Node3D" parent="TempleDoor" unique_id=1514537779]
+
+[node name="Purple" type="OmniLight3D" parent="TempleDoor/GemLights" unique_id=1049070524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1690668, 8.065293, -12.651785)
+light_color = Color(0.7, 0.45, 1, 1)
+light_energy = 0.0
+omni_range = 4.0
+
+[node name="Red" type="OmniLight3D" parent="TempleDoor/GemLights" unique_id=397758117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8397665, 6.925995, -12.4)
+light_color = Color(1, 0.3, 0.45, 1)
+light_energy = 0.0
+omni_range = 4.0
+
+[node name="Blue" type="OmniLight3D" parent="TempleDoor/GemLights" unique_id=985859158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6899643, 6.925995, -12.4)
+light_color = Color(0, 0, 1, 1)
+light_energy = 0.0
+omni_range = 4.0
+
+[node name="Cyan" type="OmniLight3D" parent="TempleDoor/GemLights" unique_id=825826001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2791533, 8.096052, -12.781155)
+light_color = Color(0.55, 0.95, 1, 1)
+light_energy = 0.0
+omni_range = 4.0
+
+[node name="DoorLight" type="OmniLight3D" parent="TempleDoor" unique_id=179893773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -11.5)
+light_color = Color(0.03137255, 0.043137256, 0.7921569, 1)
+light_energy = 0.0
+omni_range = 11.0
+
+[node name="ExitDoor" type="Area3D" parent="TempleDoor" unique_id=1142833333]
+editor_description = "Punto de transición hacia la Cámara 1 (Amatista)."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -12.1)
+collision_layer = 8
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="TempleDoor/ExitDoor" unique_id=655082461]
+shape = SubResource("BoxShape3D_door")
+
+[node name="ExitMarker" type="Marker3D" parent="TempleDoor" unique_id=2037526295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13)
+
+[node name="DoorPrompt" type="Label3D" parent="TempleDoor" unique_id=1095993129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.6, -12.4)
+visible = false
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 0.9, 0.45, 1)
+outline_modulate = Color(0.2, 0.08, 0.2, 1)
+text = "E: Entrar"
+font_size = 48
+
+[node name="Steven3D" parent="." unique_id=75249183 instance=ExtResource("2_steven")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 8)
+
+[node name="Hud" type="CanvasLayer" parent="." unique_id=1487047931]
+
+[node name="Objective" type="PanelContainer" parent="Hud" unique_id=1087704046]
+visible = false
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 560.0
+offset_bottom = 66.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_hud")
+
+[node name="ObjectiveLabel" type="Label" parent="Hud/Objective" unique_id=433148485]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.94, 1)
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="HealthBar" parent="Hud" instance=ExtResource("9_health")]
+
+[node name="ControlsHint" type="Label" parent="Hud" unique_id=852108302]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -40.0
+offset_right = 900.0
+offset_bottom = -14.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.75)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.15, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 15
+text = "WASD moverse  ·  Ratón cámara  ·  Espacio saltar  ·  K burbuja  ·  E interactuar  ·  Esc soltar ratón"
+
+[node name="DialogueBox" parent="." unique_id=1271306080 instance=ExtResource("3_dialogue")]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=112636845]
+editor_description = "Asignar aquí la música del Templo (stream)."
+autoplay = true

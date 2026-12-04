@@ -1,0 +1,227 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/steven_3d.gd" id="1_steven"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.35
+height = 1.3
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bubble"]
+radius = 0.75
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_camera"]
+radius = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_shirt"]
+albedo_color = Color(1, 0.36, 0.42, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_skin"]
+albedo_color = Color(1, 0.72, 0.62, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_hair"]
+albedo_color = Color(0.16, 0.07, 0.04, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_star"]
+albedo_color = Color(1, 0.84, 0.25, 1)
+roughness = 1.0
+emission_enabled = true
+emission = Color(1, 0.8, 0.2, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="StandardMaterial3D" id="Mat_shorts"]
+albedo_color = Color(0.13, 0.42, 0.62, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_shoes"]
+albedo_color = Color(0.24, 0.13, 0.08, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_bubble"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(1, 0.6, 0.85, 0.25)
+emission_enabled = true
+emission = Color(1, 0.5, 0.8, 1)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+material = SubResource("Mat_shirt")
+radius = 0.38
+height = 0.6
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_head"]
+material = SubResource("Mat_skin")
+radius = 0.34
+height = 0.68
+radial_segments = 10
+rings = 6
+
+[sub_resource type="BoxMesh" id="BoxMesh_hair"]
+material = SubResource("Mat_hair")
+size = Vector3(0.62, 0.2, 0.62)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_arm"]
+material = SubResource("Mat_skin")
+radius = 0.1
+height = 0.38
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_leg"]
+material = SubResource("Mat_skin")
+radius = 0.12
+height = 0.3
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_shorts"]
+material = SubResource("Mat_shorts")
+radius = 0.36
+height = 0.36
+radial_segments = 8
+rings = 4
+
+[sub_resource type="BoxMesh" id="BoxMesh_shoe"]
+material = SubResource("Mat_shoes")
+size = Vector3(0.3, 0.15, 0.4)
+
+[sub_resource type="SphereMesh" id="SphereMesh_bubble"]
+material = SubResource("Mat_bubble")
+radius = 0.75
+height = 1.5
+
+[node name="Steven3D" type="CharacterBody3D" groups=["player"]]
+collision_layer = 2
+collision_mask = 1
+floor_snap_length = 0.2
+script = ExtResource("1_steven")
+
+[node name="BodyCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.65, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="BubbleCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.75, 0)
+shape = SubResource("SphereShape3D_bubble")
+disabled = true
+
+[node name="Pivot" type="Node3D" parent="."]
+editor_description = "Gira hacia la dirección de movimiento. El frente es -Z."
+
+[node name="VisualRoot" type="Node3D" parent="Pivot"]
+editor_description = "Aquí se instancia steven.glb si existe; si no, queda el respaldo simple. Escala/rotación editables aquí."
+
+[node name="MotionPivot" type="Node3D" parent="Pivot/VisualRoot"]
+editor_description = "Squash & stretch, flips e inclinación animados por script (no tocar a mano)."
+
+[node name="Model" type="Node3D" parent="Pivot/VisualRoot/MotionPivot"]
+editor_description = "Respaldo simple: camiseta roja, cabeza, shorts y zapatos. En primera persona se oculta."
+
+[node name="ShoeLeft" type="MeshInstance3D" parent="Pivot/VisualRoot/MotionPivot/Model"]
+position = Vector3(-0.18, 0.08, -0.03)
+mesh = SubResource("BoxMesh_shoe")
+
+[node name="ShoeRight" type="MeshInstance3D" parent="Pivot/VisualRoot/MotionPivot/Model"]
+position = Vector3(0.18, 0.08, -0.03)
+mesh = SubResource("BoxMesh_shoe")
+
+[node name="LegLeft" type="MeshInstance3D" parent="Pivot/VisualRoot/MotionPivot/Model"]
+position = Vector3(-0.17, 0.25, 0)
+mesh = SubResource("CapsuleMesh_leg")
+
+[node name="LegRight" type="MeshInstance3D" parent="Pivot/VisualRoot/MotionPivot/Model"]
+position = Vector3(0.17, 0.25, 0)
+mesh = SubResource("CapsuleMesh_leg")
+
+[node name="Shorts" type="MeshInstance3D" parent="Pivot/VisualRoot/MotionPivot/Model"]
+position = Vector3(0, 0.48, 0)
+mesh = SubResource("CapsuleMesh_shorts")
+
+[node name="Body" type="MeshInstance3D" parent="Pivot/VisualRoot/MotionPivot/Model"]
+position = Vector3(0, 0.82, 0)
+mesh = SubResource("CapsuleMesh_body")
+
+[node name="Star" type="CSGPolygon3D" parent="Pivot/VisualRoot/MotionPivot/Model"]
+position = Vector3(0, 0.86, -0.39)
+scale = Vector3(0.2, 0.2, 1)
+polygon = PackedVector2Array(0, 1, 0.2575, 0.354, 0.951, 0.309, 0.416, -0.135, 0.5875, -0.809, 0, -0.4375, -0.5875, -0.809, -0.416, -0.135, -0.951, 0.309, -0.2575, 0.354)
+depth = 0.03
+material = SubResource("Mat_star")
+
+[node name="ArmLeft" type="MeshInstance3D" parent="Pivot/VisualRoot/MotionPivot/Model"]
+position = Vector3(-0.44, 0.84, 0)
+rotation_degrees = Vector3(0, 0, -25)
+mesh = SubResource("CapsuleMesh_arm")
+
+[node name="ArmRight" type="MeshInstance3D" parent="Pivot/VisualRoot/MotionPivot/Model"]
+position = Vector3(0.44, 0.84, 0)
+rotation_degrees = Vector3(0, 0, 25)
+mesh = SubResource("CapsuleMesh_arm")
+
+[node name="Head" type="MeshInstance3D" parent="Pivot/VisualRoot/MotionPivot/Model"]
+position = Vector3(0, 1.44, 0)
+mesh = SubResource("SphereMesh_head")
+
+[node name="Hair" type="MeshInstance3D" parent="Pivot/VisualRoot/MotionPivot/Model"]
+position = Vector3(0, 1.68, 0.03)
+scale = Vector3(1.15, 1.0, 1.1)
+mesh = SubResource("BoxMesh_hair")
+
+[node name="BubbleMesh" type="MeshInstance3D" parent="."]
+visible = false
+position = Vector3(0, 0.75, 0)
+mesh = SubResource("SphereMesh_bubble")
+editor_description = "Burbuja de Steven. Arte final: shader de burbuja + animación de aparición."
+
+[node name="CameraRig" type="Node3D" parent="."]
+editor_description = "top_level: sigue a Steven. Gira con el ratón (yaw); la SpringArm3D lleva el pitch."
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraRig"]
+position = Vector3(0.35, 0, 0)
+rotation_degrees = Vector3(-15, 0, 0)
+collision_mask = 1
+shape = SubResource("SphereShape3D_camera")
+spring_length = 4.5
+margin = 0.25
+editor_description = "Solo mide la distancia libre contra el escenario (capa world). La cámara se coloca por script."
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+fov = 70.0
+
+[node name="Sfx" type="Node3D" parent="."]
+editor_description = "Asignar aquí los AudioStream de cada efecto."
+
+[node name="Jump" type="AudioStreamPlayer3D" parent="Sfx"]
+
+[node name="Bubble" type="AudioStreamPlayer3D" parent="Sfx"]
+
+[node name="Hurt" type="AudioStreamPlayer3D" parent="Sfx"]
+
+[node name="MouseHint" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="Hint" type="Label" parent="MouseHint"]
+visible = false
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -430.0
+offset_top = -34.0
+offset_right = -12.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.85, 0.78, 0.95, 0.72)
+theme_override_colors/font_outline_color = Color(0.12, 0.06, 0.16, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+text = "Clic para controlar la cámara  ·  Esc para configuración"
+horizontal_alignment = 2

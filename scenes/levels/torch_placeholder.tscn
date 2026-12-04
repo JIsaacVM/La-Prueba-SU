@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://du1rmth7365o6"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_torch_base"]
+albedo_color = Color(0.25185618, 0.07236802, 0.26456645, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_base"]
+material = SubResource("Mat_torch_base")
+size = Vector3(0.25, 0.7, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="Mat_flame"]
+albedo_color = Color(0.49241656, 0.07855808, 0.5391804, 1)
+emission_enabled = true
+emission = Color(0.54086983, 0.017974237, 0.5879611, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_flame"]
+material = SubResource("Mat_flame")
+radius = 0.18
+height = 0.36
+
+[node name="TorchPlaceholder" type="Node3D" unique_id=922132136]
+editor_description = "Antorcha placeholder. Reemplazar por modelo + fuego animado (GPUParticles3D) + SFX de crepitar."
+
+[node name="Base" type="MeshInstance3D" parent="." unique_id=1786744427]
+mesh = SubResource("BoxMesh_base")
+
+[node name="Flame" type="MeshInstance3D" parent="." unique_id=1464529133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("SphereMesh_flame")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1915724364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.3)
+light_color = Color(0.3882694, 0.06810654, 0.6042015, 1)
+light_energy = 11.695
+omni_range = 7.0

@@ -1,0 +1,75 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/gem_pickup.gd" id="1_gem"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_gem"]
+albedo_color = Color(0.35, 1, 0.92, 1)
+metallic = 0.35
+roughness = 0.12
+emission_enabled = true
+emission = Color(0.2, 0.95, 0.9, 1)
+emission_energy_multiplier = 2.4
+
+[sub_resource type="CylinderMesh" id="Cylinder_gem_up"]
+material = SubResource("Mat_gem")
+top_radius = 0.0
+bottom_radius = 0.27
+height = 0.44
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder_gem_down"]
+material = SubResource("Mat_gem")
+top_radius = 0.27
+bottom_radius = 0.0
+height = 0.44
+radial_segments = 6
+rings = 1
+
+[sub_resource type="SphereShape3D" id="Sphere_gem"]
+radius = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_gem_band"]
+albedo_color = Color(1, 0.9, 0.35, 1)
+emission_enabled = true
+emission = Color(1, 0.82, 0.25, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="TorusMesh" id="Torus_gem_band"]
+material = SubResource("Mat_gem_band")
+inner_radius = 0.24
+outer_radius = 0.31
+rings = 16
+ring_segments = 8
+
+[node name="GemPickup" type="Area3D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_gem")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Sphere_gem")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Top" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("Cylinder_gem_up")
+
+[node name="Bottom" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, -0.22, 0)
+rotation_degrees = Vector3(180, 0, 0)
+mesh = SubResource("Cylinder_gem_down")
+
+[node name="Band" type="MeshInstance3D" parent="Visual"]
+mesh = SubResource("Torus_gem_band")
+
+[node name="Glow" type="OmniLight3D" parent="."]
+position = Vector3(0, 0.3, 0)
+light_color = Color(0.35, 1, 0.92, 1)
+light_energy = 1.8
+omni_range = 4.5
+
+[node name="Audio" type="AudioStreamPlayer3D" parent="."]
+unit_size = 8.0
+max_distance = 30.0

@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/giant_boulder.gd" id="1_boulder"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_boulder"]
+albedo_color = Color(0.86, 0.46, 0.76, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_stripe"]
+albedo_color = Color(0.45, 0.2, 0.42, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_boulder"]
+material = SubResource("Mat_boulder")
+radius = 1.6
+height = 3.2
+radial_segments = 20
+rings = 10
+
+[sub_resource type="TorusMesh" id="TorusMesh_stripe"]
+material = SubResource("Mat_stripe")
+inner_radius = 1.5
+outer_radius = 1.68
+rings = 24
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_body"]
+radius = 1.6
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hurt"]
+radius = 1.52
+
+[node name="GiantBoulder" type="AnimatableBody3D"]
+collision_layer = 4
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("1_boulder")
+
+[node name="Visual" type="Node3D" parent="."]
+editor_description = "Prototipo de la roca gigante. Reemplazar por el modelo final."
+
+[node name="Mesh" type="MeshInstance3D" parent="Visual"]
+mesh = SubResource("SphereMesh_boulder")
+
+[node name="Stripe" type="MeshInstance3D" parent="Visual"]
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("TorusMesh_stripe")
+editor_description = "Franja oscura para que se note que rueda."
+
+[node name="BodyShape" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_body")
+editor_description = "Cuerpo de la bola en la capa hazards (para futuros sistemas). El daño lo detecta Hurtbox."
+
+[node name="Hurtbox" type="Area3D" parent="."]
+collision_layer = 4
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Hurtbox"]
+shape = SubResource("SphereShape3D_hurt")
+
+[node name="RumbleSfx" type="AudioStreamPlayer3D" parent="."]

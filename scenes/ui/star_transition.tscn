@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/star_transition.gd" id="1_star"]
+[ext_resource type="Shader" path="res://scenes/ui/star_transition.gdshader" id="2_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_star"]
+shader = ExtResource("2_shader")
+shader_parameter/radius = 3.6
+shader_parameter/rotation = 0.0
+shader_parameter/aspect = 1.7777
+shader_parameter/cover_color = Color(0, 0, 0, 1)
+shader_parameter/rim_color = Color(1, 0.55, 0.8, 1)
+shader_parameter/rim_width = 0.025
+
+[node name="StarTransition" type="CanvasLayer"]
+layer = 100
+script = ExtResource("1_star")
+
+[node name="Rect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_star")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

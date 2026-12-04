@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/music_tile.gd" id="1_tile"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_rim"]
+albedo_color = Color(0.86, 0.92, 0.98, 1)
+metallic = 0.3
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_light"]
+albedo_color = Color(0.4, 0.95, 1, 1)
+emission_enabled = true
+emission = Color(0.4, 0.95, 1, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="BoxMesh" id="BoxMesh_rim"]
+material = SubResource("Mat_rim")
+size = Vector3(2.2, 0.06, 2.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_light"]
+size = Vector3(1.8, 0.08, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_area"]
+size = Vector3(1.9, 1.6, 1.9)
+
+[node name="MusicTile" type="Node3D"]
+script = ExtResource("1_tile")
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.03, 0)
+mesh = SubResource("BoxMesh_rim")
+
+[node name="Light" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.04, 0)
+mesh = SubResource("BoxMesh_light")
+surface_material_override/0 = SubResource("Mat_light")
+editor_description = "Superficie luminosa de la baldosa. Arte final: modelo + partículas de notas al pisar."
+
+[node name="Glow" type="OmniLight3D" parent="."]
+position = Vector3(0, 0.8, 0)
+light_energy = 0.0
+omni_range = 3.5
+
+[node name="Area" type="Area3D" parent="."]
+position = Vector3(0, 0.8, 0)
+collision_layer = 8
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Area"]
+shape = SubResource("BoxShape3D_area")
+
+[node name="Player" type="AudioStreamPlayer" parent="."]
+editor_description = "Nota de la baldosa. Asignar el audio final en 'stream' del nodo raíz."

@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://b2tcki5ta4srd"]
+
+[ext_resource type="Script" uid="uid://cwaulcscxh2gb" path="res://scripts/levels/swinging_axe.gd" id="1_axe"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_rod"]
+albedo_color = Color(0.75, 0.82, 0.9, 1)
+metallic = 0.8
+roughness = 0.25
+
+[sub_resource type="StandardMaterial3D" id="Mat_mount"]
+albedo_color = Color(0.22, 0.42, 0.52, 1)
+metallic = 0.65
+roughness = 0.3
+
+[sub_resource type="CylinderMesh" id="CylMesh_mount"]
+material = SubResource("Mat_mount")
+top_radius = 0.1
+bottom_radius = 0.14
+height = 2.4
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylMesh_rod"]
+material = SubResource("Mat_rod")
+top_radius = 0.08
+bottom_radius = 0.08
+height = 6.6523438
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="Mat_edge"]
+albedo_color = Color(1, 0.4, 0.55, 1)
+emission_enabled = true
+emission = Color(1, 0.3, 0.5, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_edge"]
+material = SubResource("Mat_edge")
+size = Vector3(1.3, 0.06, 0.29628417)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hw7df"]
+height = 0.17138672
+radius = 1.2128906
+
+[node name="SwingingAxe" type="Node3D" unique_id=748883914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 0)
+script = ExtResource("1_axe")
+
+[node name="CeilingMount" type="MeshInstance3D" parent="." unique_id=1772133044]
+editor_description = "Soporte que une el pivote con el techo; no oscila con el brazo."
+position = Vector3(0, 1.2, 0)
+mesh = SubResource("CylMesh_mount")
+
+[node name="Arm" type="Node3D" parent="." unique_id=1368190383]
+
+[node name="Rod" type="MeshInstance3D" parent="Arm" unique_id=1673806853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6738281, 0)
+mesh = SubResource("CylMesh_rod")
+
+[node name="Blade" type="Node3D" parent="Arm" unique_id=1106244910]
+editor_description = "Hoja del hacha (placeholder). Arte final: modelo de la cuchilla."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+
+[node name="Mesh" type="CSGCylinder3D" parent="Arm/Blade" unique_id=131077570]
+transform = Transform3D(-1, 8.742278e-08, 0, 3.821371e-15, 4.371139e-08, -1, -8.742278e-08, -1, -4.371139e-08, -5.8160907e-09, 0.65988016, 0.06652832)
+radius = 1.1796875
+height = 0.23400879
+sides = 16
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Arm/Blade/Mesh" unique_id=1537404416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06805062, -0.05200196, -1.1250145)
+operation = 2
+radius = 1.1630859
+height = 0.6196289
+sides = 12
+
+[node name="Edge" type="MeshInstance3D" parent="Arm/Blade" unique_id=432323814]
+editor_description = "Filo rosa brillante para leer bien la trayectoria."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4742179, 0.0919639)
+mesh = SubResource("BoxMesh_edge")
+
+[node name="Hurtbox" type="Area3D" parent="Arm/Blade" unique_id=746290550]
+collision_layer = 4
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Arm/Blade/Hurtbox" unique_id=807818575]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.5866604, 0.018966138)
+shape = SubResource("CylinderShape3D_hw7df")
+
+[node name="SwishSfx" type="AudioStreamPlayer3D" parent="Arm/Blade" unique_id=766419676]

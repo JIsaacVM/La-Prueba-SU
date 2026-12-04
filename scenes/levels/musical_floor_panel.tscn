@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://kaa1kp0ab8qu"]
+
+[ext_resource type="Script" path="res://scripts/levels/musical_floor_panel.gd" id="1_panel"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_rim"]
+albedo_color = Color(0.2, 0.34, 0.44, 1)
+metallic = 0.35
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="Mat_screen"]
+albedo_color = Color(0.16, 0.78, 0.9, 1)
+emission_enabled = true
+emission = Color(0.16, 0.78, 0.9, 1)
+emission_energy_multiplier = 0.5
+roughness = 0.25
+
+[sub_resource type="StandardMaterial3D" id="Mat_marker"]
+albedo_color = Color(0.75, 0.97, 1, 1)
+emission_enabled = true
+emission = Color(0.3, 0.9, 1, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_rim"]
+material = SubResource("Mat_rim")
+size = Vector3(3.3, 0.02, 2.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_screen"]
+size = Vector3(3.05, 0.012, 2.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_marker"]
+size = Vector3(0.42, 0.01, 0.42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_surface"]
+size = Vector3(3.0, 0.02, 2.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_area"]
+size = Vector3(2.8, 1.6, 1.8)
+
+[node name="FloorPanel" type="Node3D" unique_id=932145601]
+script = ExtResource("1_panel")
+
+[node name="Surface" type="StaticBody3D" parent="."]
+editor_description = "Superficie casi al ras del suelo (0.02 m): Steven no tropieza al pisar el cuadro."
+position = Vector3(0, 0.01, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Surface"]
+shape = SubResource("BoxShape3D_surface")
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.01, 0)
+mesh = SubResource("BoxMesh_rim")
+
+[node name="Screen" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.014, 0)
+mesh = SubResource("BoxMesh_screen")
+surface_material_override/0 = SubResource("Mat_screen")
+
+[node name="Marker1" type="MeshInstance3D" parent="."]
+position = Vector3(-1.05, 0.015, 0.62)
+mesh = SubResource("BoxMesh_marker")
+surface_material_override/0 = SubResource("Mat_marker")
+
+[node name="Marker2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.35, 0.015, 0.62)
+mesh = SubResource("BoxMesh_marker")
+surface_material_override/0 = SubResource("Mat_marker")
+
+[node name="Marker3" type="MeshInstance3D" parent="."]
+position = Vector3(0.35, 0.015, 0.62)
+mesh = SubResource("BoxMesh_marker")
+surface_material_override/0 = SubResource("Mat_marker")
+
+[node name="Marker4" type="MeshInstance3D" parent="."]
+position = Vector3(1.05, 0.015, 0.62)
+mesh = SubResource("BoxMesh_marker")
+surface_material_override/0 = SubResource("Mat_marker")
+
+[node name="Light" type="OmniLight3D" parent="."]
+position = Vector3(0, 1.4, 0)
+light_color = Color(0.2, 0.9, 1, 1)
+light_energy = 0.0
+omni_range = 6.0
+
+[node name="Area" type="Area3D" parent="."]
+editor_description = "Detección ligeramente por encima del suelo: la base queda en y=0.05."
+position = Vector3(0, 0.85, 0)
+collision_layer = 8
+collision_mask = 2
+monitorable = false
+monitoring = true
+
+[node name="Shape" type="CollisionShape3D" parent="Area"]
+shape = SubResource("BoxShape3D_area")
+
+[node name="Player" type="AudioStreamPlayer" parent="."]
+
+[node name="Prompt" type="Label3D" parent="."]
+position = Vector3(0, 0.75, 0.85)
+visible = false
+billboard = 1
+text = "E: oír la melodía"
+font_size = 42
+outline_size = 8
+outline_color = Color(0.02, 0.1, 0.16, 0.9)
+modulate = Color(0.85, 1, 1, 1)

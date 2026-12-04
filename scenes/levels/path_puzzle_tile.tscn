@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/path_puzzle_tile.gd" id="1_tile"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_surface"]
+size = Vector3(1.6, 0.08, 1.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_area"]
+size = Vector3(1.6, 1.8, 1.6)
+
+[node name="PathPuzzleTile" type="Node3D"]
+script = ExtResource("1_tile")
+
+[node name="Surface" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.04, 0)
+mesh = SubResource("BoxMesh_surface")
+
+[node name="Area" type="Area3D" parent="."]
+position = Vector3(0, 0.9, 0)
+collision_layer = 8
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Area"]
+shape = SubResource("BoxShape3D_area")
+
+[node name="Glow" type="OmniLight3D" parent="."]
+position = Vector3(0, 0.7, 0)
+light_energy = 0.0
+omni_range = 2.8
+
+[node name="Player" type="AudioStreamPlayer" parent="."]

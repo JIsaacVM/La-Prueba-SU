@@ -1,0 +1,582 @@
+[gd_scene format=3 uid="uid://dp074kum4j01t"]
+
+[ext_resource type="Script" uid="uid://ba131j7pwcm5v" path="res://scripts/levels/amethyst_room_3d.gd" id="1_room"]
+[ext_resource type="PackedScene" path="res://scenes/player/steven_3d.tscn" id="2_steven"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="3_dialogue"]
+[ext_resource type="PackedScene" path="res://scenes/levels/giant_boulder.tscn" id="4_boulder"]
+[ext_resource type="PackedScene" uid="uid://du1rmth7365o6" path="res://scenes/levels/torch_placeholder.tscn" id="5_torch"]
+[ext_resource type="PackedScene" path="res://scenes/ui/health_bar.tscn" id="9_health"]
+[ext_resource type="PackedScene" path="res://scenes/levels/donut_pickup.tscn" id="10_donut"]
+[ext_resource type="PackedScene" path="res://scenes/levels/gem_pickup.tscn" id="11_gem"]
+
+[sub_resource type="Environment" id="Environment_amethyst"]
+background_mode = 1
+background_color = Color(0.12, 0.04, 0.1, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.7, 0.45, 0.65, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 2
+ssao_enabled = true
+glow_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.3, 0.1, 0.22, 1)
+fog_density = 0.018
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor"]
+albedo_color = Color(0.5, 0.3, 0.5, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ramp"]
+albedo_color = Color(0.58, 0.32, 0.46, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3w3i1"]
+albedo_color = Color(0.5803922, 0.32156864, 0.45882353, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_balcony"]
+albedo_color = Color(0.66, 0.48, 0.7, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wall"]
+albedo_color = Color(0.34, 0.16, 0.28, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_edge"]
+albedo_color = Color(1, 0.45, 0.6, 1)
+emission_enabled = true
+emission = Color(1, 0.35, 0.55, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_rock"]
+albedo_color = Color(0.22, 0.1, 0.2, 1)
+
+[sub_resource type="Curve3D" id="Curve3D_boulder"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -6, 6, 0, 0, 0, 0, 0, 0, 0, 3, 6, 0, 0, 0, 0, 0, 0, 0, 29, 0, 0, 0, 0, 0, 0, 0, 0, 38, 0, 0, 0, 0, 0, 0, 0, 0, 43, 0, -1.5, 0, 0, 0, 0, 0, 0, 51, 0, -1.5, 0, 0, 0, 0, 0, 0, 53.5, 0, 0.5, 0, 0, 0, 0, 0, 0, 55, 0, 4.5, 0, 0, 0, 0, 0, 0, 55.5, 0, 9),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 9
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_void"]
+size = Vector3(110, 4, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_checkpoint"]
+size = Vector3(2, 3, 6)
+
+[sub_resource type="StandardMaterial3D" id="Mat_crystal"]
+albedo_color = Color(0.95, 0.5, 0.85, 1)
+emission_enabled = true
+emission = Color(1, 0.45, 0.85, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="PrismMesh" id="PrismMesh_crystal"]
+material = SubResource("Mat_crystal")
+size = Vector3(0.5, 1.2, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_balcony"]
+size = Vector3(3, 3, 6)
+
+[sub_resource type="StandardMaterial3D" id="Mat_portal"]
+albedo_color = Color(1, 0.9, 0.5, 1)
+emission_enabled = true
+emission = Color(1, 0.85, 0.4, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_portal"]
+material = SubResource("Mat_portal")
+size = Vector3(0.05, 4, 2.6)
+
+[sub_resource type="StandardMaterial3D" id="Mat_door"]
+albedo_color = Color(0.45, 0.24, 0.4, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_blocker"]
+size = Vector3(0.6, 4, 2.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_threshold"]
+size = Vector3(1.6, 2.4, 2.8)
+
+[sub_resource type="StandardMaterial3D" id="Mat_balloon_yellow"]
+albedo_color = Color(1, 0.86, 0.25, 1)
+emission_enabled = true
+emission = Color(1, 0.8, 0.2, 1)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="SphereMesh" id="SphereMesh_balloon_yellow"]
+material = SubResource("Mat_balloon_yellow")
+radius = 0.35
+height = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_balloon_pink"]
+albedo_color = Color(1, 0.5, 0.75, 1)
+emission_enabled = true
+emission = Color(1, 0.4, 0.7, 1)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="SphereMesh" id="SphereMesh_balloon_pink"]
+material = SubResource("Mat_balloon_pink")
+radius = 0.35
+height = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_star"]
+albedo_color = Color(1, 0.88, 0.3, 1)
+emission_enabled = true
+emission = Color(1, 0.85, 0.25, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_hud"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.13, 0.06, 0.16, 0.78)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0.55, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="AmethystRoom3D" type="Node3D" unique_id=498217955]
+script = ExtResource("1_room")
+next_room_path = "res://scenes/levels/pearl_room_3d.tscn"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2067994522]
+environment = SubResource("Environment_amethyst")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1901580789]
+editor_description = "Luz tenue morada/rojiza. Iluminación final: antorchas + luces de acento."
+transform = Transform3D(0.8660254, 0.43301272, -0.24999999, 0, 0.49999997, 0.86602545, 0.5, -0.75, 0.43301266, 0, 0, 0)
+light_color = Color(1, 0.75, 0.82, 1)
+light_energy = 0.55
+shadow_enabled = true
+
+[node name="Course" type="CSGCombiner3D" parent="." unique_id=453673106]
+editor_description = "Recorrido continuo (todas las piezas se unen en una sola malla y colisión, sin cortes). Avanza hacia +X; el vacío queda a la derecha (+Z)."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.449028)
+use_collision = true
+collision_mask = 0
+
+[node name="StartPlatform" type="CSGBox3D" parent="Course" unique_id=1283159402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 5.5, 0)
+size = Vector3(13, 1, 6)
+material = SubResource("Mat_floor")
+
+[node name="Ramp" type="CSGBox3D" parent="Course" unique_id=1875953542]
+editor_description = "Rampa en bajada (x 4 -> 28): la bola rueda detrás de Steven."
+transform = Transform3D(0.97014356, 0.24253151, 0, -0.24253151, 0.97014356, 0, 0, 0, 1, 14.730268, 2.802178, 0)
+size = Vector3(22.37183, 1, 6)
+material = SubResource("Mat_ramp")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Course/Ramp" unique_id=917090714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.640089, -0.021151066, 0)
+radius = 3.0732422
+height = 0.98999023
+sides = 26
+material = SubResource("StandardMaterial3D_3w3i1")
+
+[node name="Flat" type="CSGBox3D" parent="Course" unique_id=697487878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, -0.5, 0)
+size = Vector3(12, 1, 6)
+material = SubResource("Mat_floor")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Course/Flat" unique_id=1380764865]
+transform = Transform3D(0.999128, 0.041752294, 0, -0.041752294, 0.999128, 0, 0, 0, 1, -3.7572765, -0.05360341, 0)
+operation = 2
+size = Vector3(5.1452026, 1.5351563, 7.465576)
+
+[node name="Approach" type="CSGBox3D" parent="Course" unique_id=158870656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57, -0.5, 0)
+size = Vector3(2.2, 1, 6)
+material = SubResource("Mat_floor")
+
+[node name="BalconyFloor" type="CSGBox3D" parent="Course" unique_id=1336849967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, -0.5, 0)
+size = Vector3(12.2, 1, 6)
+material = SubResource("Mat_balcony")
+
+[node name="ExitHallFloor" type="CSGBox3D" parent="Course" unique_id=235214124]
+editor_description = "Suelo del pasillo de salida, a ras del balcón (sin escalón)."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.5, -0.5, 0)
+size = Vector3(7.2, 1, 2.8)
+material = SubResource("Mat_balcony")
+
+[node name="EasyGapBridge" type="CSGBox3D" parent="." unique_id=1286143401]
+editor_description = "Piso invisible del Modo Fácil sobre el hueco del tramo llano. Sin colisión en Medio/Imposible."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, -0.5, 5.449028)
+visible = false
+use_collision = false
+collision_mask = 0
+size = Vector3(6, 1, 6)
+material = SubResource("Mat_floor")
+
+[node name="EasyVoidBridge" type="CSGBox3D" parent="." unique_id=1812440927]
+editor_description = "Piso invisible del Modo Fácil sobre el vacío entre la rampa y el balcón. Sin colisión en Medio/Imposible."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.9, -0.5, 5.449028)
+visible = false
+use_collision = false
+collision_mask = 0
+size = Vector3(16.2, 1, 6)
+material = SubResource("Mat_floor")
+
+[node name="Walls" type="Node3D" parent="." unique_id=1798975335]
+
+[node name="LeftWall" type="CSGBox3D" parent="Walls" unique_id=1495332836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.5, 6.5, -4)
+use_collision = true
+collision_mask = 0
+size = Vector3(81, 15, 1)
+material = SubResource("Mat_wall")
+
+[node name="StartWall" type="CSGBox3D" parent="Walls" unique_id=404392365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 9, 5.7456055)
+use_collision = true
+collision_mask = 0
+size = Vector3(1, 8, 18.49121)
+material = SubResource("Mat_wall")
+
+[node name="EndWall" type="CSGCombiner3D" parent="Walls" unique_id=1079929807]
+editor_description = "Pared final con un hueco real (2.8 x 4 m) para cruzar la puerta del balcón."
+use_collision = true
+collision_mask = 0
+
+[node name="Wall" type="CSGBox3D" parent="Walls/EndWall" unique_id=1309388479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70.5, 6, 6.3686523)
+size = Vector3(1, 14, 19.737305)
+material = SubResource("Mat_wall")
+
+[node name="Opening" type="CSGBox3D" parent="Walls/EndWall" unique_id=2047844024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70.5, 2, 5.425002)
+operation = 2
+size = Vector3(1.4, 4, 2.8)
+material = SubResource("Mat_wall")
+
+[node name="ExitHall" type="CSGCombiner3D" parent="Walls" unique_id=325813613]
+editor_description = "Pasillo corto tras la puerta. Arte final: pasillo metafísico hacia la Cámara 2."
+use_collision = true
+collision_mask = 0
+
+[node name="HallLeft" type="CSGBox3D" parent="Walls/ExitHall" unique_id=85656015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.7, 2.25, -1.6)
+size = Vector3(7, 4.5, 0.4)
+material = SubResource("Mat_wall")
+
+[node name="HallRight" type="CSGBox3D" parent="Walls/ExitHall" unique_id=2113790319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.7, 2.25, 1.6)
+size = Vector3(7, 4.5, 0.4)
+material = SubResource("Mat_wall")
+
+[node name="HallCeiling" type="CSGBox3D" parent="Walls/ExitHall" unique_id=2107197970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.7, 4.2, 0)
+size = Vector3(7, 0.4, 3.6)
+material = SubResource("Mat_wall")
+
+[node name="HallEnd" type="CSGBox3D" parent="Walls/ExitHall" unique_id=308387546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.3, 2, 0)
+size = Vector3(0.4, 4.4, 3.6)
+material = SubResource("Mat_wall")
+
+[node name="BalconyRailing" type="CSGBox3D" parent="Walls" unique_id=357989353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0.6, 2.9)
+use_collision = true
+collision_mask = 0
+size = Vector3(12, 1.2, 0.2)
+material = SubResource("Mat_balcony")
+
+[node name="EdgeGlow" type="CSGBox3D" parent="Walls" unique_id=1968372794]
+editor_description = "Línea brillante que marca el borde del vacío en la rampa."
+transform = Transform3D(0.97014356, 0.24253151, 0, -0.24253151, 0.97014356, 0, 0, 0, 1, 16, 3.02, 2.95)
+size = Vector3(24.7, 0.05, 0.1)
+material = SubResource("Mat_edge")
+
+[node name="EdgeGlow2" type="CSGBox3D" parent="Walls" unique_id=1630486377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0.02, 2.95)
+size = Vector3(12, 0.05, 0.1)
+material = SubResource("Mat_edge")
+
+[node name="VoidRocks" type="Node3D" parent="." unique_id=504220880]
+editor_description = "Rocas flotando en el vacío (solo decoración, sin colisión) para dar profundidad."
+
+[node name="Rock1" type="CSGBox3D" parent="VoidRocks" unique_id=1496963982]
+transform = Transform3D(0.8407726, 0.050950095, 0.53898555, 0.16317591, 0.9254165, -0.34202012, -0.51621217, 0.37551063, 0.76975113, 10, -4, 14)
+size = Vector3(3, 2, 2.5)
+material = SubResource("Mat_rock")
+
+[node name="Rock2" type="CSGBox3D" parent="VoidRocks" unique_id=698024121]
+transform = Transform3D(0.873545, -0.45693034, 0.16773126, 0.4082179, 0.87542605, 0.25881904, -0.26509857, -0.15761916, 0.9512512, 30, 2, 18)
+size = Vector3(4, 2.5, 3)
+material = SubResource("Mat_rock")
+
+[node name="Rock3" type="CSGBox3D" parent="VoidRocks" unique_id=762191529]
+transform = Transform3D(0.9212123, -0.25225893, -0.2961981, 0.07547908, 0.8627299, -0.5, 0.38166845, 0.43824938, 0.81379765, 48, -6, 12)
+size = Vector3(2.5, 2.5, 2.5)
+material = SubResource("Mat_rock")
+
+[node name="Rock5" type="CSGBox3D" parent="VoidRocks" unique_id=685533765]
+transform = Transform3D(0.9212123, -0.25225893, -0.2961981, 0.07547908, 0.8627299, -0.5, 0.38166845, 0.43824938, 0.81379765, 41.329037, -1.9419003, 8.685467)
+use_collision = true
+size = Vector3(2.5, 2.5, 2.5)
+material = SubResource("Mat_rock")
+
+[node name="Rock6" type="CSGBox3D" parent="VoidRocks" unique_id=342705005]
+transform = Transform3D(0.9212123, -0.25225893, -0.2961981, 0.3796804, 0.41673172, 0.82594025, -0.08491561, -0.87332696, 0.47967616, 46.24927, -1.9419003, 6.5973177)
+use_collision = true
+size = Vector3(2.5, 2.5, 2.5)
+material = SubResource("Mat_rock")
+
+[node name="Rock7" type="CSGBox3D" parent="VoidRocks" unique_id=1780226249]
+transform = Transform3D(0.9212123, -0.25225893, -0.2961981, 0.3796804, 0.41673172, 0.82594025, -0.08491561, -0.87332696, 0.47967616, 50.80141, -1.6598397, 3.7960374)
+use_collision = true
+size = Vector3(3.9857788, 2.5, 2.5)
+material = SubResource("Mat_rock")
+
+[node name="Rock8" type="CSGBox3D" parent="VoidRocks" unique_id=764546314]
+transform = Transform3D(0.72476137, 0.42086738, -0.5455195, 0.3796804, 0.41673175, 0.82594025, 0.57494676, -0.8057328, 0.1422359, 53.91725, -1.9349598, 8.478273)
+use_collision = true
+size = Vector3(2.53656, 2.5, 2.5)
+material = SubResource("Mat_rock")
+
+[node name="Rock4" type="CSGBox3D" parent="VoidRocks" unique_id=1160424404]
+transform = Transform3D(0.5585265, 0.3448463, 0.7544065, -0.33682406, 0.9254165, -0.17364818, -0.7580222, -0.15711516, 0.63302225, 62, 4, 20)
+size = Vector3(5, 3, 3)
+material = SubResource("Mat_rock")
+
+[node name="Torches" type="Node3D" parent="." unique_id=1612966036]
+editor_description = "Antorchas placeholder en la pared izquierda."
+
+[node name="Torch1" parent="Torches" unique_id=730733692 instance=ExtResource("5_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 8.5, -3.3)
+
+[node name="Torch2" parent="Torches" unique_id=1609027326 instance=ExtResource("5_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 7.5, -3.3)
+
+[node name="Torch3" parent="Torches" unique_id=832014431 instance=ExtResource("5_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 4.5, -3.3)
+
+[node name="Torch4" parent="Torches" unique_id=1192566875 instance=ExtResource("5_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 2.5, -3.3)
+
+[node name="Torch5" parent="Torches" unique_id=1514653090 instance=ExtResource("5_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 2.5, -3.3)
+
+[node name="Torch6" parent="Torches" unique_id=1053565058 instance=ExtResource("5_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 2.5, -3.3)
+
+[node name="Torch7" parent="Torches" unique_id=578936501 instance=ExtResource("5_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 2.5, -3.3)
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1766521311]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 6, 4.990903)
+
+[node name="BoulderPath" type="Path3D" parent="." unique_id=1466716009]
+editor_description = "Camino de la bola (a ras del suelo; se suaviza solo). Al final se desvía al vacío antes del balcón."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.2497444)
+curve = SubResource("Curve3D_boulder")
+
+[node name="GiantBoulder" parent="." unique_id=2078102761 node_paths=PackedStringArray("path") instance=ExtResource("4_boulder")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.8850026)
+path = NodePath("../BoulderPath")
+
+[node name="VoidZone" type="Area3D" parent="." unique_id=905552850]
+editor_description = "Vacío: si Steven entra aquí, reintento rápido desde el último checkpoint."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, -5, 8)
+collision_layer = 32
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="VoidZone" unique_id=1985774605]
+shape = SubResource("BoxShape3D_void")
+
+[node name="Checkpoints" type="Node3D" parent="." unique_id=1872867217]
+editor_description = "Cada hijo Area3D con un Marker3D 'Respawn' es un checkpoint."
+
+[node name="Checkpoint1" type="Area3D" parent="Checkpoints" unique_id=106471204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 1.5, 0)
+collision_layer = 32
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Checkpoints/Checkpoint1" unique_id=1147176192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.3729467)
+shape = SubResource("BoxShape3D_checkpoint")
+
+[node name="Respawn" type="Marker3D" parent="Checkpoints/Checkpoint1" unique_id=969381322]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.8641586, -1.5, 5.241975)
+
+[node name="Crystal" type="MeshInstance3D" parent="Checkpoints/Checkpoint1" unique_id=1480020743]
+editor_description = "Placeholder del checkpoint (cristal rosa)."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 2.9993057)
+mesh = SubResource("PrismMesh_crystal")
+
+[node name="Balcony" type="Node3D" parent="." unique_id=111495288]
+physics_interpolation_mode = 2
+editor_description = "Balcón final con la puerta de salida al frente."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.5365486)
+
+[node name="BalconyTrigger" type="Area3D" parent="Balcony" unique_id=1641383629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.5, 1.5, 0)
+collision_layer = 32
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Balcony/BalconyTrigger" unique_id=85846095]
+shape = SubResource("BoxShape3D_balcony")
+
+[node name="BalconyRespawn" type="Marker3D" parent="Balcony" unique_id=540004101]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 61, 0, 0)
+
+[node name="DoorFrame" type="CSGCombiner3D" parent="Balcony" unique_id=714693561]
+editor_description = "Marco decorativo alrededor del hueco (sin colisión)."
+
+[node name="Outer" type="CSGBox3D" parent="Balcony/DoorFrame" unique_id=378224918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.88, 2.5, 0)
+size = Vector3(0.3, 5, 3.6)
+material = SubResource("Mat_balcony")
+
+[node name="Inner" type="CSGBox3D" parent="Balcony/DoorFrame" unique_id=971285609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.88, 2, 0)
+operation = 2
+size = Vector3(0.5, 4, 2.8)
+material = SubResource("Mat_balcony")
+
+[node name="DoorGlow" type="MeshInstance3D" parent="Balcony" unique_id=789634608]
+editor_description = "Luz al fondo del pasillo de salida. Arte final: portal hacia la Cámara 2."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.05, 2, 0)
+mesh = SubResource("BoxMesh_portal")
+
+[node name="HallLight" type="OmniLight3D" parent="Balcony" unique_id=85343253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74.5, 3, 0)
+light_color = Color(1, 0.88, 0.5, 1)
+light_energy = 1.5
+omni_range = 6.0
+
+[node name="DoorPanel" type="CSGBox3D" parent="Balcony" unique_id=122018535]
+editor_description = "Puerta (visual): sube al llegar al balcón. Arte final: modelo + animación de apertura."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.72, 2, 0)
+size = Vector3(0.25, 4, 2.8)
+material = SubResource("Mat_door")
+
+[node name="DoorBlocker" type="StaticBody3D" parent="Balcony" unique_id=457049420]
+editor_description = "Bloquea el hueco mientras la puerta está cerrada; se desactiva al abrirla."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70.3, 2, 0)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Balcony/DoorBlocker" unique_id=330425554]
+shape = SubResource("BoxShape3D_blocker")
+
+[node name="ExitThreshold" type="Area3D" parent="Balcony" unique_id=1575181782]
+editor_description = "Salida automática: se activa al cruzar la puerta del balcón."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70.2, 1.2, 0)
+collision_layer = 32
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Balcony/ExitThreshold" unique_id=1809116865]
+shape = SubResource("BoxShape3D_threshold")
+
+[node name="ExitMarker" type="Marker3D" parent="Balcony" unique_id=1892434530]
+editor_description = "Marcador de salida del Cuarto de Amatista hacia la Cámara 2 (Perla)."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.5, 0, 0)
+
+[node name="Celebration" type="Node3D" parent="Balcony" unique_id=343248866]
+editor_description = "Placeholder de globos y estrellas amarillas. Aquí: GPUParticles3D de confeti + SFX de fanfarria."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66.8, 0.6, 0)
+visible = false
+
+[node name="Balloon1" type="MeshInstance3D" parent="Balcony/Celebration" unique_id=1544854835]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1, -1.2)
+mesh = SubResource("SphereMesh_balloon_yellow")
+
+[node name="Balloon2" type="MeshInstance3D" parent="Balcony/Celebration" unique_id=293212515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 1)
+mesh = SubResource("SphereMesh_balloon_pink")
+
+[node name="Balloon3" type="MeshInstance3D" parent="Balcony/Celebration" unique_id=39439747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.2, -0.5)
+mesh = SubResource("SphereMesh_balloon_yellow")
+
+[node name="Balloon4" type="MeshInstance3D" parent="Balcony/Celebration" unique_id=1700126907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.5, 1.5)
+mesh = SubResource("SphereMesh_balloon_yellow")
+
+[node name="Balloon5" type="MeshInstance3D" parent="Balcony/Celebration" unique_id=1007443717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.6, 1.2)
+mesh = SubResource("SphereMesh_balloon_pink")
+
+[node name="Balloon6" type="MeshInstance3D" parent="Balcony/Celebration" unique_id=410011112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.9, 1.6)
+mesh = SubResource("SphereMesh_balloon_yellow")
+
+[node name="Star1" type="CSGPolygon3D" parent="Balcony/Celebration" unique_id=1190202621]
+transform = Transform3D(-1.7484556e-08, 0, -1, 0, 0.4, 0, 0.4, 0, -4.371139e-08, 0, 2.5, -1.5)
+polygon = PackedVector2Array(0, 1, 0.2575, 0.354, 0.951, 0.309, 0.416, -0.135, 0.5875, -0.809, 0, -0.4375, -0.5875, -0.809, -0.416, -0.135, -0.951, 0.309, -0.2575, 0.354)
+depth = 0.1
+material = SubResource("Mat_star")
+
+[node name="Star2" type="CSGPolygon3D" parent="Balcony/Celebration" unique_id=406817346]
+transform = Transform3D(-1.5298985e-08, 0, -1, 0, 0.35, 0, 0.35, 0, -4.371139e-08, 1.2, 2, 0.8)
+polygon = PackedVector2Array(0, 1, 0.2575, 0.354, 0.951, 0.309, 0.416, -0.135, 0.5875, -0.809, 0, -0.4375, -0.5875, -0.809, -0.416, -0.135, -0.951, 0.309, -0.2575, 0.354)
+depth = 0.1
+material = SubResource("Mat_star")
+
+[node name="Star3" type="CSGPolygon3D" parent="Balcony/Celebration" unique_id=1228070135]
+transform = Transform3D(-1.5298985e-08, 0, -1, 0, 0.35, 0, 0.35, 0, -4.371139e-08, -1.2, 2.2, 0)
+polygon = PackedVector2Array(0, 1, 0.2575, 0.354, 0.951, 0.309, 0.416, -0.135, 0.5875, -0.809, 0, -0.4375, -0.5875, -0.809, -0.416, -0.135, -0.951, 0.309, -0.2575, 0.354)
+depth = 0.1
+material = SubResource("Mat_star")
+
+[node name="DonutStart" parent="." instance=ExtResource("10_donut")]
+position = Vector3(-2, 6.9, 5.0)
+pickup_id = "amethyst_start"
+
+[node name="DonutFlat" parent="." instance=ExtResource("10_donut")]
+position = Vector3(34, 1.1, 5.449)
+pickup_id = "amethyst_flat"
+
+[node name="GemBalcony" parent="." instance=ExtResource("11_gem")]
+position = Vector3(63, 1.2, 5.449)
+pickup_id = "amethyst_balcony"
+
+[node name="Steven3D" parent="." unique_id=749121218 instance=ExtResource("2_steven")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 5.1660013)
+
+[node name="Hud" type="CanvasLayer" parent="." unique_id=891638847]
+
+[node name="Objective" type="PanelContainer" parent="Hud" unique_id=589476756]
+visible = false
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 620.0
+offset_bottom = 66.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_hud")
+
+[node name="ObjectiveLabel" type="Label" parent="Hud/Objective" unique_id=1582261744]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.94, 1)
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="HealthBar" parent="Hud" instance=ExtResource("9_health")]
+
+[node name="ToastLabel" type="Label" parent="Hud" unique_id=781908001]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 90.0
+offset_right = 300.0
+offset_bottom = 140.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.25, 0.05, 0.2, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+
+[node name="DialogueBox" parent="." unique_id=14663491 instance=ExtResource("3_dialogue")]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=2120129503]
+editor_description = "Asignar aquí la música de la cámara de Amatista (stream)."
+autoplay = true

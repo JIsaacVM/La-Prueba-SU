@@ -1,0 +1,69 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/donut_pickup.gd" id="1_donut"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_donut"]
+albedo_color = Color(1, 0.48, 0.68, 1)
+roughness = 0.35
+emission_enabled = true
+emission = Color(1, 0.35, 0.6, 1)
+emission_energy_multiplier = 0.7
+
+[sub_resource type="TorusMesh" id="Torus_donut"]
+material = SubResource("Mat_donut")
+inner_radius = 0.16
+outer_radius = 0.38
+rings = 24
+ring_segments = 12
+
+[sub_resource type="SphereShape3D" id="Sphere_donut"]
+radius = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_sprinkle"]
+albedo_color = Color(1, 0.95, 0.4, 1)
+emission_enabled = true
+emission = Color(1, 0.9, 0.25, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="BoxMesh" id="Box_sprinkle"]
+material = SubResource("Mat_sprinkle")
+size = Vector3(0.09, 0.04, 0.04)
+
+[node name="DonutPickup" type="Area3D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_donut")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Sphere_donut")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Ring" type="MeshInstance3D" parent="Visual"]
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("Torus_donut")
+
+[node name="Sprinkle1" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0.3, 0.18, 0.02)
+rotation_degrees = Vector3(20, 0, 35)
+mesh = SubResource("Box_sprinkle")
+
+[node name="Sprinkle2" type="MeshInstance3D" parent="Visual"]
+position = Vector3(-0.26, 0.2, -0.04)
+rotation_degrees = Vector3(-15, 0, 70)
+mesh = SubResource("Box_sprinkle")
+
+[node name="Sprinkle3" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0.02, -0.28, 0.04)
+rotation_degrees = Vector3(10, 0, -30)
+mesh = SubResource("Box_sprinkle")
+
+[node name="Glow" type="OmniLight3D" parent="."]
+position = Vector3(0, 0.35, 0)
+light_color = Color(1, 0.4, 0.65, 1)
+light_energy = 1.5
+omni_range = 4.0
+
+[node name="Audio" type="AudioStreamPlayer3D" parent="."]
+unit_size = 8.0
+max_distance = 30.0

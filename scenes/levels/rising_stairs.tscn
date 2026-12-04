@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://dxxsmjdlicaga"]
+
+[ext_resource type="Script" path="res://scripts/levels/rising_stairs.gd" id="1_stairs"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_step"]
+albedo_color = Color(0.32, 0.52, 0.66, 1)
+metallic = 0.15
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Mat_trim"]
+albedo_color = Color(0.35, 0.95, 1, 1)
+emission_enabled = true
+emission = Color(0.25, 0.85, 1, 1)
+emission_energy_multiplier = 1.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_step"]
+material = SubResource("Mat_step")
+size = Vector3(10, 0.3, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_trim"]
+material = SubResource("Mat_trim")
+size = Vector3(10, 0.06, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_step"]
+size = Vector3(10, 0.3, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_platform"]
+material = SubResource("Mat_step")
+size = Vector3(10, 0.4, 1.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_platform"]
+size = Vector3(10, 0.4, 1.6)
+
+[node name="RisingStairs" type="Node3D"]
+script = ExtResource("1_stairs")
+rise_height = 3.6
+step_delay = 0.07
+step_duration = 0.45
+platform_height = 3.77
+hidden_depth = 5.0
+
+[node name="Steps" type="Node3D" parent="."]
+
+[node name="Step1" type="AnimatableBody3D" parent="Steps"]
+position = Vector3(0, 0.22, -0.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Steps/Step1"]
+shape = SubResource("BoxShape3D_step")
+
+[node name="Mesh" type="MeshInstance3D" parent="Steps/Step1"]
+mesh = SubResource("BoxMesh_step")
+
+[node name="Trim" type="MeshInstance3D" parent="Steps/Step1"]
+position = Vector3(0, 0.16, 0.5)
+mesh = SubResource("BoxMesh_trim")
+
+[node name="Step2" type="AnimatableBody3D" parent="Steps"]
+position = Vector3(0, 0.22, -1.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Steps/Step2"]
+shape = SubResource("BoxShape3D_step")
+
+[node name="Mesh" type="MeshInstance3D" parent="Steps/Step2"]
+mesh = SubResource("BoxMesh_step")
+
+[node name="Trim" type="MeshInstance3D" parent="Steps/Step2"]
+position = Vector3(0, 0.16, 0.5)
+mesh = SubResource("BoxMesh_trim")
+
+[node name="Step3" type="AnimatableBody3D" parent="Steps"]
+position = Vector3(0, 0.22, -2.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Steps/Step3"]
+shape = SubResource("BoxShape3D_step")
+
+[node name="Mesh" type="MeshInstance3D" parent="Steps/Step3"]
+mesh = SubResource("BoxMesh_step")
+
+[node name="Trim" type="MeshInstance3D" parent="Steps/Step3"]
+position = Vector3(0, 0.16, 0.5)
+mesh = SubResource("BoxMesh_trim")
+
+[node name="Step4" type="AnimatableBody3D" parent="Steps"]
+position = Vector3(0, 0.22, -3.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Steps/Step4"]
+shape = SubResource("BoxShape3D_step")
+
+[node name="Mesh" type="MeshInstance3D" parent="Steps/Step4"]
+mesh = SubResource("BoxMesh_step")
+
+[node name="Trim" type="MeshInstance3D" parent="Steps/Step4"]
+position = Vector3(0, 0.16, 0.5)
+mesh = SubResource("BoxMesh_trim")
+
+[node name="Step5" type="AnimatableBody3D" parent="Steps"]
+position = Vector3(0, 0.22, -4.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Steps/Step5"]
+shape = SubResource("BoxShape3D_step")
+
+[node name="Mesh" type="MeshInstance3D" parent="Steps/Step5"]
+mesh = SubResource("BoxMesh_step")
+
+[node name="Trim" type="MeshInstance3D" parent="Steps/Step5"]
+position = Vector3(0, 0.16, 0.5)
+mesh = SubResource("BoxMesh_trim")
+
+[node name="Step6" type="AnimatableBody3D" parent="Steps"]
+position = Vector3(0, 0.22, -5.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Steps/Step6"]
+shape = SubResource("BoxShape3D_step")
+
+[node name="Mesh" type="MeshInstance3D" parent="Steps/Step6"]
+mesh = SubResource("BoxMesh_step")
+
+[node name="Trim" type="MeshInstance3D" parent="Steps/Step6"]
+position = Vector3(0, 0.16, 0.5)
+mesh = SubResource("BoxMesh_trim")
+
+[node name="Step7" type="AnimatableBody3D" parent="Steps"]
+position = Vector3(0, 0.22, -6.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Steps/Step7"]
+shape = SubResource("BoxShape3D_step")
+
+[node name="Mesh" type="MeshInstance3D" parent="Steps/Step7"]
+mesh = SubResource("BoxMesh_step")
+
+[node name="Trim" type="MeshInstance3D" parent="Steps/Step7"]
+position = Vector3(0, 0.16, 0.5)
+mesh = SubResource("BoxMesh_trim")
+
+[node name="TopPlatform" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.1, -6.9)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="TopPlatform"]
+shape = SubResource("BoxShape3D_platform")
+
+[node name="Mesh" type="MeshInstance3D" parent="TopPlatform"]
+mesh = SubResource("BoxMesh_platform")
+
+[node name="Ramp" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Ramp"]
+shape = SubResource("BoxShape3D_platform")
