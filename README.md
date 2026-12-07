@@ -31,18 +31,60 @@ El juego incluye **3 modos de dificultad** que cambian por completo tanto la jug
 
 ## 🍩 Coleccionables (Modos Media y Difícil)
 
-* 🍩 **Dona:** Regenera **+25 puntos de salud** (máximo 100 HP).
-* 💎 **Gema:** Otorga **+1 vida extra** en el contador.
+- 🍩 **Dona:** Regenera **+25 puntos de salud** (máximo 100 HP).
+- 💎 **Gema:** Otorga **+1 vida extra** en el contador.
 
 ---
 
-## 📥 Descargas (Windows `.exe` y Android `.apk`)
+## 📥 Descargas (Windows y Android)
 
-Descarga la versión correspondiente a tu dispositivo desde la sección de [**Releases**](../../releases/latest):
+Descarga la última versión directamente desde los enlaces o visita la sección de [**Releases**](https://github.com/JIsaacVM/La-Prueba-SU/releases/latest):
 
-| Plataforma | Archivo | Requisitos | Instrucciones rápidas |
+| Plataforma | Descarga Directa | Requisitos | Instrucciones rápidas |
 | :--- | :--- | :--- | :--- |
-| 🪟 **Windows (PC)** | `LaPrueba3D_Windows.zip` / `.exe` | Windows 10/11 (64-bit), GPU compatible con Vulkan / OpenGL 3 | Descomprime el archivo y ejecuta `LaPrueba3D.exe`. |
-| 🤖 **Android** | `LaPrueba3D_Android.apk` | Android 8.0 o superior | Descarga el `.apk` en tu teléfono y habilita *"Instalar desde orígenes desconocidos"*. |
+| 🪟 **Windows (PC)** | [⬇️ **La.Prueba.SU.zip** (39.55 MB)](https://github.com/JIsaacVM/La-Prueba-SU/releases/latest/download/La.Prueba.SU.zip) | Windows 10/11 (64-bit), GPU compatible con Vulkan / OpenGL 3 | Descomprime el `.zip` y ejecuta el archivo `.exe` incluido. |
+| 🤖 **Android** | [⬇️ **La.Prueba.SU.apk** (34.56 MB)](https://github.com/JIsaacVM/La-Prueba-SU/releases/latest/download/La.Prueba.SU.apk) | Android 8.0 o superior | Descarga el `.apk` en tu teléfono y habilita *"Instalar desde orígenes desconocidos"*. |
 
 ---
+
+## 🎮 Controles
+
+### 💻 PC (Teclado y Ratón)
+* **`W` `A` `S` `D`:** Moverse
+* **`Espacio`:** Saltar
+* **`Ratón`:** Girar cámara en primera persona
+* **`Clic / Espacio`:** Avanzar diálogos
+* **`Esc`:** Menú de pausa
+
+### 📱 Android (Pantalla Táctil)
+* **Joystick virtual (izquierda):** Moverse en 360°
+* **Deslizar dedo (derecha):** Girar cámara
+* **Botón Salto (abajo a la derecha):** Saltar
+* **Toque en cuadro de diálogo:** Avanzar conversación
+* **Botón Pausa (arriba):** Abrir menú de pausa
+
+---
+
+## 🛠️ Tecnologías Utilizadas
+
+* **Motor:** Godot Engine 4 (GDScript)
+* **Interfaz y UI:** `StyleBoxFlat` cristalino personalizado, sistema de diálogos con efecto *typewriter* y audio procedural, controles táctiles multi-touch y pantalla de carga asíncrona (`ResourceLoader`).
+
+---
+
+## 📸 Capturas de Pantalla
+
+<!-- Sube tus capturas a una carpeta docs/screenshots/ en tu repo y descomenta estas líneas -->
+<!--
+| Menú Principal | Cuarto de Perla | Cuarto de Garnet |
+| :---: | :---: | :---: |
+| ![Menú](docs/screenshots/menu.png) | ![Perla](docs/screenshots/perla.png) | ![Garnet](docs/screenshots/garnet.png) |
+-->
+
+---
+
+## 👤 Autor
+
+Desarrollado por **José Isaac Velázquez Martínez** ([@JIsaacVM](https://github.com/JIsaacVM))
+
+> *Proyecto sin fines de lucro creado con fines educativos y de portafolio. Steven Universe es propiedad de Rebecca Sugar y Cartoon Network.*
