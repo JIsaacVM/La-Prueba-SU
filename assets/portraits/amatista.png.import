@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://chv4o8sy7r518"
 path.s3tc="res://.godot/imported/amatista.png-f0fd5d19829a1025c3bda6b63af6a43f.s3tc.ctex"
+path.etc2="res://.godot/imported/amatista.png-f0fd5d19829a1025c3bda6b63af6a43f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/portraits/amatista.png"
-dest_files=["res://.godot/imported/amatista.png-f0fd5d19829a1025c3bda6b63af6a43f.s3tc.ctex"]
+dest_files=["res://.godot/imported/amatista.png-f0fd5d19829a1025c3bda6b63af6a43f.s3tc.ctex", "res://.godot/imported/amatista.png-f0fd5d19829a1025c3bda6b63af6a43f.etc2.ctex"]
 
 [params]
 

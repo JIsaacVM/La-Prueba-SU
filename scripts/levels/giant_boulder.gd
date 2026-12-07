@@ -36,18 +36,13 @@ const SAFE_BRAKE_DISTANCE: float = 5.0
 @export var catch_up_distance: float = 8.0
 ## Fotogramas seguidos sin suelo antes de empezar a caer (evita caídas por costuras).
 @export var ground_miss_frames: int = 4
-## true: un golpe sin burbuja aplasta a Steven (reintento). false: quita `damage`.
+## true: un golpe aplasta a Steven (reintento). false: quita `damage`.
 @export var crush_instantly: bool = true
-@export var damage: int = 5
+@export var damage: int = 20
 ## Modo Fácil: la bola persigue pero nunca golpea y frena justo detrás de Steven.
 @export var harmless: bool = false
 ## Distancia (en metros de camino) que la bola mantiene por detrás en modo seguro.
 @export var safe_gap: float = 2.8
-## Último avance permitido en modo seguro (-1 = sin límite), para no caer al vacío.
-@export var safe_max_offset: float = -1.0
-## Empuje hacia delante cuando la burbuja bloquea el golpe.
-@export var bounce_speed: float = 9.0
-@export var bounce_up: float = 5.0
 ## Gravedad al caer al vacío.
 @export var fall_gravity: float = 25.0
 ## Por debajo de esta Y la bola se da por perdida en el vacío.
@@ -121,8 +116,6 @@ func _physics_process(delta: float) -> void:
 	else:
 		_update_speed(delta)
 		_offset += current_speed * delta
-		if harmless and safe_max_offset >= 0.0:
-			_offset = minf(_offset, safe_max_offset)
 		_place_on_path(false)
 	_spin_visual(global_position - previous)
 	_check_hits()
@@ -202,11 +195,9 @@ func _update_speed(delta: float) -> void:
 		if target_offset - _offset > catch_up_distance:
 			desired = max_speed
 	if harmless:
-		# Modo Fácil: acelera para alcanzar a Steven, frena a un hueco prudente
-		# detrás de él y se detiene antes de que el camino se desvíe al vacío.
-		if safe_max_offset >= 0.0 and _offset >= safe_max_offset - 0.05:
-			desired = 0.0
-		elif target_offset > -INF:
+		# Modo Fácil: acelera para alcanzar a Steven y frena a un hueco prudente
+		# detrás de él. Si el camino se desvía al vacío, la bola sigue y cae.
+		if target_offset > -INF:
 			var gap: float = target_offset - _offset
 			if gap <= safe_gap:
 				desired = 0.0
@@ -301,9 +292,6 @@ func _check_hits() -> void:
 		_hit_cooldown = 0.5
 		var amount: int = steven.max_health if crush_instantly else damage
 		var damaged: bool = steven.take_damage(amount, global_position)
-		if not damaged:
-			# Burbuja: la bola lanza a Steven hacia delante. Aquí: SFX de rebote.
-			steven.apply_knockback(_path_direction() * bounce_speed + Vector3.UP * bounce_up)
 		hit_player.emit(damaged)
 		return
 

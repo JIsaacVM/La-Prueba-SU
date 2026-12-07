@@ -61,6 +61,7 @@ var _right_closed_x: float = 0.0
 @onready var _objective_label: Label = $Hud/Objective/ObjectiveLabel
 @onready var _objective_panel: PanelContainer = $Hud/Objective
 @onready var _health_bar: HealthBar = $Hud/HealthBar
+@onready var _controls_hint: Label = $Hud/ControlsHint
 
 
 func _ready() -> void:
@@ -76,6 +77,10 @@ func _ready() -> void:
 	_door_portal.set_surface_override_material(0, _portal_material)
 	_connect_signals()
 	_update_health_label(_steven.health, _steven.max_health)
+	if GameManager.is_mobile_device():
+		_controls_hint.text = "Joystick: moverte  ·  Arrastra: cámara  ·  SALTO: saltar  ·  E: interactuar  ·  II: pausa"
+		_talk_prompt.text = "Toca E: Hablar"
+		_door_prompt.text = "Toca E: Entrar"
 	_set_door_active(false, false)
 
 	# Al reiniciar la sala no se repite la charla.
@@ -184,7 +189,10 @@ func _start_door_pulse() -> void:
 func _refresh_objective() -> void:
 	match _phase:
 		Phase.DOOR_OPEN:
-			_objective_label.text = "Entra por la puerta del Templo, detrás de las Gemas (E)."
+			if GameManager.is_mobile_device():
+				_objective_label.text = "Entra por la puerta del Templo, detrás de las Gemas (botón E)."
+			else:
+				_objective_label.text = "Entra por la puerta del Templo, detrás de las Gemas (E)."
 		_:
 			_objective_label.text = ""
 	_objective_panel.visible = not _objective_label.text.is_empty()

@@ -12,8 +12,8 @@ extends Node3D
 @export var on_time: float = 1.1
 ## Segundos que permanece apagada.
 @export var off_time: float = 1.9
-## Daño por contacto con la llama (5 en Media; 10 en Imposible).
-@export var damage: int = 5
+## Daño por contacto con la llama (GameManager usa 20 en Media y 35 en Difícil).
+@export var damage: int = 20
 ## Permite apagar todas las trampas desde el inspector (pruebas o sala limpia).
 @export var enabled: bool = true
 ## Modo Fácil: la llama solo destella/suena al tocar a Steven, sin daño ni reinicio.

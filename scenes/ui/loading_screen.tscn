@@ -1,0 +1,291 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/loading_screen.gd" id="1_loading"]
+[ext_resource type="Script" path="res://scripts/ui/sparkle_layer.gd" id="2_sparkles"]
+
+[sub_resource type="Gradient" id="Gradient_bg"]
+offsets = PackedFloat32Array(0, 0.38, 0.72, 1)
+colors = PackedColorArray(0.58, 0.79, 0.97, 1, 0.72, 0.94, 0.91, 1, 0.99, 0.79, 0.92, 1, 0.6, 0.43, 0.8, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bg"]
+gradient = SubResource("Gradient_bg")
+width = 512
+height = 512
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0.82, 1)
+
+[sub_resource type="Gradient" id="Gradient_wash"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 0.58, 0.87, 0.45, 0.98, 0.52, 0.86, 0.18, 1, 0.65, 0.92, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wash"]
+gradient = SubResource("Gradient_wash")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="SystemFont" id="SystemFont_display"]
+font_names = PackedStringArray("Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", "Verdana")
+font_weight = 800
+
+[sub_resource type="SystemFont" id="SystemFont_body"]
+font_names = PackedStringArray("Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", "Verdana")
+font_weight = 600
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_crystal"]
+content_margin_left = 46.0
+content_margin_top = 32.0
+content_margin_right = 46.0
+content_margin_bottom = 32.0
+bg_color = Color(0.28, 0.16, 0.36, 0.45)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.549, 0.922, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(1, 0.5, 0.9, 0.55)
+shadow_size = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_progress_bg"]
+bg_color = Color(0.12, 0.05, 0.18, 0.75)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.62, 0.93, 0.75)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_progress_fill"]
+bg_color = Color(1, 0.275, 0.749, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.92, 0.99, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(1, 0.35, 0.82, 0.6)
+shadow_size = 10
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_divider"]
+color = Color(1, 0.65, 0.92, 0.32)
+thickness = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_donut"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(1, 0.56, 0.72, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(1, 0.45, 0.7, 0.35)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gem"]
+bg_color = Color(0.3, 0.95, 0.95, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0.3, 0.95, 0.95, 0.5)
+shadow_size = 8
+
+[node name="LoadingScreen" type="CanvasLayer"]
+process_mode = 3
+layer = 120
+script = ExtResource("1_loading")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Wash" type="TextureRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_wash")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Sparkles" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_sparkles")
+
+[node name="Center" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Root/Center"]
+custom_minimum_size = Vector2(760, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_crystal")
+
+[node name="PanelBox" type="VBoxContainer" parent="Root/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Brand" type="Label" parent="Root/Center/Panel/PanelBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.68, 0.91, 1)
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 16
+text = "LA PRUEBA 3D  ·  STEVEN UNIVERSE"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="Root/Center/Panel/PanelBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.66, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.851, 0.294, 0.627, 1)
+theme_override_colors/font_shadow_color = Color(0.42, 0.12, 0.32, 0.45)
+theme_override_constants/outline_size = 7
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/shadow_outline_size = 3
+theme_override_fonts/font = SubResource("SystemFont_display")
+theme_override_font_sizes/font_size = 46
+text = "El Templo"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Message" type="Label" parent="Root/Center/Panel/PanelBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.99, 1)
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 18
+text = "Preparando la siguiente prueba..."
+horizontal_alignment = 1
+
+[node name="Progress" type="ProgressBar" parent="Root/Center/Panel/PanelBox"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_progress_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_progress_fill")
+show_percentage = false
+
+[node name="Status" type="Label" parent="Root/Center/Panel/PanelBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.82, 0.93, 0.95)
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 14
+text = "Cargando la sala...  0 %"
+horizontal_alignment = 1
+
+[node name="Divider" type="HSeparator" parent="Root/Center/Panel/PanelBox"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_divider")
+
+[node name="DifficultyChip" type="Label" parent="Root/Center/Panel/PanelBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.72, 0.93, 1)
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 14
+text = "DIFICULTAD: FÁCIL"
+horizontal_alignment = 1
+
+[node name="Tip" type="Label" parent="Root/Center/Panel/PanelBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.96, 1, 0.95)
+theme_override_colors/font_outline_color = Color(0.23, 0.14, 0.29, 0.85)
+theme_override_constants/outline_size = 3
+theme_override_constants/line_spacing = 2
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 17
+text = "Sigue las voces de las Gemas y explora el Templo."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="DonutRow" type="HBoxContainer" parent="Root/Center/Panel/PanelBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="DonutIcon" type="Panel" parent="Root/Center/Panel/PanelBox/DonutRow"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_donut")
+
+[node name="DonutLabel" type="Label" parent="Root/Center/Panel/PanelBox/DonutRow"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.92, 0.96, 1)
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 16
+text = "Donas: recuperan salud."
+
+[node name="GemRow" type="HBoxContainer" parent="Root/Center/Panel/PanelBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="GemIcon" type="Panel" parent="Root/Center/Panel/PanelBox/GemRow"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+pivot_offset = Vector2(11, 11)
+rotation = 0.785398
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gem")
+
+[node name="GemLabel" type="Label" parent="Root/Center/Panel/PanelBox/GemRow"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.9, 1, 1, 1)
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 16
+text = "Gemas: +1 vida extra."

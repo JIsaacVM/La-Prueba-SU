@@ -400,7 +400,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 5)
 editor_description = "Mazo dentado. En Modo Fácil se detiene sobre Steven; en Medio/Imposible aplica daño real."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -16.8)
 crush_instantly = false
-damage = 5
+damage = 20
 
 [node name="Checkpoints" type="Node3D" parent="." unique_id=880256828]
 editor_description = "Cada hijo Area3D con un Marker3D 'Respawn' es un checkpoint."

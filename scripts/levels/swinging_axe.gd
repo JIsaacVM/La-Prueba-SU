@@ -24,9 +24,9 @@ const MAX_SWING_DEGREES: float = 85.0
 @export var arm_length: float = 5.0
 ## Desfase inicial (0-1 de un vaivén), útil si hay varias cuchillas.
 @export_range(0.0, 1.0) var phase: float = 0.0
-## Daño por golpe (si `instant_retry` es false).
-@export var damage: int = 5
-## true: un golpe sin burbuja manda a reintentar desde el checkpoint.
+## Daño por golpe (si `instant_retry` es false). GameManager lo sube a 20/35.
+@export var damage: int = 20
+## true: un golpe manda a reintentar desde el checkpoint.
 @export var instant_retry: bool = false
 ## Empuje lateral al golpear (en la dirección del barrido).
 @export var knockback_speed: float = 7.0
@@ -146,7 +146,7 @@ func _check_hits() -> void:
 		_hit_cooldown = 0.7
 		var amount: int = steven.max_health if instant_retry else damage
 		var damaged: bool = steven.take_damage(amount, _blade.global_position)
-		# Golpeado o protegido por la burbuja, la hoja lo aparta en la dirección del barrido.
+		# La hoja lo aparta en la dirección del barrido.
 		steven.apply_knockback(_swing_direction() * knockback_speed + Vector3.UP * knockback_up)
 		hit_player.emit(damaged)
 		return

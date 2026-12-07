@@ -119,18 +119,18 @@ func _reset(instant: bool) -> void:
 		if instant:
 			step.reset_physics_interpolation()
 		if i < _step_shapes.size() and _step_shapes[i] != null:
-			_step_shapes[i].disabled = true
+			_step_shapes[i].set_deferred(&"disabled", true)
 	_platform.position.y = platform_height - hidden_depth
 	if instant:
 		_platform.reset_physics_interpolation()
-	_platform_shape.disabled = true
-	if _ramp_shape != null:
-		_ramp_shape.disabled = true
+	_platform_shape.set_deferred(&"disabled", true)
 	# Mueve la rampa bajo el suelo con su colisión ya activa: evita el caso en que
 	# la colisión se habilita cuando Steven ya está solapándola (al recargar la sala).
 	if _ramp_configured and _ramp != null:
 		_ramp.position = _ramp_final_pos - Vector3(0.0, hidden_depth, 0.0)
-		_ramp_shape.disabled = false
+		_ramp_shape.set_deferred(&"disabled", false)
+	elif _ramp_shape != null:
+		_ramp_shape.set_deferred(&"disabled", true)
 	if instant:
 		_step_shapes.clear()
 		_cache_shapes()
@@ -182,19 +182,22 @@ func _enable_step(index: int) -> void:
 		return
 	if index < 0 or index >= _step_shapes.size() or _step_shapes[index] == null:
 		return
-	_step_shapes[index].disabled = false
+	_step_shapes[index].set_deferred(&"disabled", false)
 	var body: Node3D = _step_shapes[index].get_parent() as Node3D
 	if body != null:
 		body.reset_physics_interpolation()
 
 
 func _enable_platform() -> void:
-	_platform_shape.disabled = false
+	# Estas funciones se llaman desde callbacks de tweens de física; cambiar
+	# `disabled` de una CollisionShape3D en ese momento lanza
+	# "Can't change this state while flushing queries". Se difiere al final del frame.
+	_platform_shape.set_deferred(&"disabled", false)
 	_platform.reset_physics_interpolation()
 	if use_ramp_collision and _ramp_shape != null and _ramp_configured and _ramp != null:
 		_ramp.position = _ramp_final_pos
 		_ramp.reset_physics_interpolation()
-		_ramp_shape.disabled = false
+		_ramp_shape.set_deferred(&"disabled", false)
 
 
 func _step_y(index: int, count: int) -> float:

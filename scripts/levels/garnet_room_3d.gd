@@ -92,9 +92,13 @@ const BARRIER_GLOW_EMISSION: float = 1.5
 @onready var _toast_label: Label = $Hud/ToastLabel
 
 
+const LEVEL_MUSIC: AudioStream = preload("res://assets/audio/music/nivel_3.ogg")
+
+
 func _ready() -> void:
 	is_respawning = false
 	GameManager.set_current_room(scene_file_path)
+	AudioManager.play_music(LEVEL_MUSIC)
 	var attempt: int = GameManager.increment_experience(&"garnet_attempts")
 	_steven.place_at(GameManager.get_spawn_transform(_spawn_point.global_transform))
 	_leaf_left_x = _leaf_left.position.x
@@ -213,10 +217,10 @@ func _configure_barrier() -> void:
 		_barrier_material.emission_energy_multiplier = 0.0
 
 
-## En Fácil las llamas solo marcan el bloqueo; en Medio/Imposible quitan salud.
-## El daño es 5 en Media y 10 en Imposible (100 puntos de vida).
+## En Fácil las llamas solo marcan el bloqueo; en Media/Difícil quitan salud.
+## El daño sale de GameManager (20 en Media, 35 en Difícil; 100 puntos de vida).
 func _configure_hazards() -> void:
-	var damage: int = 0 if is_easy_mode() else (10 if difficulty == Difficulty.IMPOSSIBLE else 5)
+	var damage: int = GameManager.get_hazard_damage()
 	for hazard: Node in $Hazards.get_children():
 		var fire: GapFireTrap = hazard as GapFireTrap
 		if fire != null:

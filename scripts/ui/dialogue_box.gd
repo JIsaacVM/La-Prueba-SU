@@ -80,6 +80,8 @@ var _voice_player: AudioStreamPlayer
 var _voice_stream: AudioStreamWAV
 ## Cache de retratos ya cargados (clave normalizada -> Texture2D).
 var _portrait_cache: Dictionary = {}
+## Evita que el clic emulado por un toque avance el diálogo dos veces.
+var _last_touch_msec: int = -1000
 
 @onready var _root: Control = $Root
 var _name_style: StyleBoxFlat
@@ -95,10 +97,17 @@ var _name_style: StyleBoxFlat
 
 func _ready() -> void:
 	_root.visible = false
+	# En móvil no tiene sentido pedir E/Enter/Clic.
+	if _is_touch_device():
+		_continue_hint.text = "Toca para continuar  >"
 	# Copia propia del estilo de la etiqueta para cambiar su color según quién habla.
 	_name_style = (_name_tag.get_theme_stylebox(&"panel") as StyleBoxFlat).duplicate()
 	_name_tag.add_theme_stylebox_override(&"panel", _name_style)
 	_setup_voice_blip()
+
+
+func _is_touch_device() -> bool:
+	return OS.has_feature("mobile") or OS.get_name() == "Android" or OS.get_name() == "iOS"
 
 
 func _process(delta: float) -> void:
@@ -121,10 +130,22 @@ func _process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if not _active or _auto_advance:
 		return
-	var mouse_click: bool = event is InputEventMouseButton \
-		and (event as InputEventMouseButton).pressed \
-		and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT
-	if not (mouse_click or event.is_action_pressed(&"interact") or event.is_action_pressed(&"ui_accept")):
+	var advance_requested: bool = false
+	if event is InputEventScreenTouch:
+		# Tocar cualquier punto del panel (o de la pantalla) avanza/cierra.
+		if (event as InputEventScreenTouch).pressed:
+			_last_touch_msec = Time.get_ticks_msec()
+			advance_requested = true
+	elif event is InputEventMouseButton:
+		var mouse_click: InputEventMouseButton = event as InputEventMouseButton
+		# El toque emula un clic: ignorarlo para no avanzar dos líneas de golpe.
+		if Time.get_ticks_msec() - _last_touch_msec < 250:
+			return
+		advance_requested = mouse_click.pressed and mouse_click.button_index == MOUSE_BUTTON_LEFT
+	else:
+		advance_requested = event.is_action_pressed(&"interact") \
+			or event.is_action_pressed(&"ui_accept")
+	if not advance_requested:
 		return
 	# Consumimos la tecla para que no la reciba la sala (evita re-abrir el diálogo).
 	get_viewport().set_input_as_handled()

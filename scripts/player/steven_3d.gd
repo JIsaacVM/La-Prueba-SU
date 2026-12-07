@@ -1,7 +1,7 @@
 class_name Steven3D
 extends CharacterBody3D
-## Controlador 3D de Steven: movimiento relativo a la cámara (W = hacia donde miras),
-## salto con corte variable y burbuja (alternar).
+## Controlador 3D de Steven: movimiento relativo a la cámara (W = hacia donde miras)
+## y salto con corte variable.
 ## Cámara SIEMPRE en primera persona: el ratón gira la vista desde los ojos de Steven.
 ## Movimiento tipo Mario 64: más inercia, salto alto, squash & stretch y salto doble/triple
 ## con flip/backflip al encadenar aterrizajes (grupo "Salto Mario 64" en el Inspector).
@@ -18,7 +18,6 @@ signal ability_used(ability: StringName, active: bool)
 signal respawn_requested
 
 const ABILITY_JUMP: StringName = &"jump"
-const ABILITY_BUBBLE: StringName = &"bubble"
 const CONTROL_GRACE_TIME: float = 0.15
 const DEFAULT_PITCH_DEGREES: float = -15.0
 const STEVEN_MODEL_PATH: String = "res://assets/models/characters/steven.glb"
@@ -50,11 +49,6 @@ const GENERATED_MODEL_NAME: StringName = &"LoadedModel"
 ## Ventana tras aterrizar para encadenar el siguiente salto.
 @export_range(0.0, 1.0, 0.05) var combo_window: float = 0.4
 
-@export_group("Burbuja")
-@export_range(0.0, 1.0) var bubble_speed_multiplier: float = 0.7
-@export_range(0.0, 1.0) var bubble_gravity_multiplier: float = 0.25
-@export var bubble_max_fall_speed: float = 2.0
-
 @export_group("Salud")
 ## 100 puntos: cada trampa resta entre 5 (Media) y 10 (Imposible).
 @export var max_health: int = 100
@@ -81,7 +75,8 @@ const GENERATED_MODEL_NAME: StringName = &"LoadedModel"
 
 var health: int = 0
 var facing_direction: Vector3 = Vector3.FORWARD
-var is_bubble_active: bool = false
+## Movimiento analógico que inyecta el joystick táctil (x = lateral, y = adelante/atrás).
+var virtual_move_input: Vector2 = Vector2.ZERO
 
 var _gravity: float = float(ProjectSettings.get_setting("physics/3d/default_gravity", 9.8))
 var _controls_enabled: bool = true
@@ -111,9 +106,6 @@ var _previous_facing_yaw: float = 0.0
 @onready var _model: Node3D = $Pivot/VisualRoot
 @onready var _motion_pivot: Node3D = $Pivot/VisualRoot/MotionPivot
 @onready var _fallback_model: Node3D = $Pivot/VisualRoot/MotionPivot/Model
-@onready var _body_collision: CollisionShape3D = $BodyCollision
-@onready var _bubble_collision: CollisionShape3D = $BubbleCollision
-@onready var _bubble_mesh: MeshInstance3D = $BubbleMesh
 @onready var _camera_rig: Node3D = $CameraRig
 @onready var _spring_arm: SpringArm3D = $CameraRig/SpringArm3D
 @onready var _camera: Camera3D = $CameraRig/Camera3D
@@ -121,9 +113,8 @@ var _previous_facing_yaw: float = 0.0
 
 ## La pista de controles se puede desactivar (por ejemplo, en la pantalla de victoria).
 var _mouse_hint_enabled: bool = true
-# Sonidos: asignar los AudioStream en el inspector (salto, burbuja, daño).
+# Sonidos: asignar los AudioStream en el inspector (salto, daño).
 @onready var _jump_sfx: AudioStreamPlayer3D = $Sfx/Jump
-@onready var _bubble_sfx: AudioStreamPlayer3D = $Sfx/Bubble
 @onready var _hurt_sfx: AudioStreamPlayer3D = $Sfx/Hurt
 
 
@@ -146,8 +137,11 @@ func _ready() -> void:
 	_yaw = _yaw_from_direction(facing_direction)
 	_apply_camera_rotation()
 	snap_camera()
-	_set_bubble(false, false)
-	if capture_mouse_on_start and not _user_released_mouse:
+	if _is_touch_ui():
+		# En móvil el cursor debe seguir visible y nunca se captura.
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		_mouse_hint_enabled = false
+	elif capture_mouse_on_start and not _user_released_mouse:
 		set_mouse_captured(true)
 	health_changed.emit(health, max_health)
 
@@ -156,7 +150,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	# ESC lo gestiona SettingsMenu (abre/cierra el menú); aquí solo se mueve la cámara.
 	# Con el menú abierto el árbol está pausado: ignorar clics evita que se recapture
 	# el ratón mientras la configuración sigue visible.
-	if get_tree().paused:
+	if get_tree().paused or _is_touch_ui():
 		return
 	var motion: InputEventMouseMotion = event as InputEventMouseMotion
 	if motion != null and is_mouse_captured():
@@ -181,7 +175,10 @@ func _notification(what: int) -> void:
 
 func _process(_delta: float) -> void:
 	_update_camera()
-	_mouse_hint.visible = _mouse_hint_enabled and not is_mouse_captured()
+	var touch_ui: bool = _is_touch_ui()
+	if touch_ui and Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_mouse_hint.visible = _mouse_hint_enabled and not is_mouse_captured() and not touch_ui
 
 
 func _physics_process(delta: float) -> void:
@@ -195,8 +192,10 @@ func _physics_process(delta: float) -> void:
 		var move_input: Vector2 = Input.get_vector(
 			&"move_left", &"move_right", &"move_forward", &"move_back"
 		)
+		# Si no hay teclado/mando, se usa el joystick táctil.
+		if move_input.length_squared() < 0.0001:
+			move_input = virtual_move_input
 		move_dir = _camera_relative(move_input)
-		_handle_ability_input()
 		_handle_jump_input()
 
 	_apply_gravity(delta, on_floor)
@@ -221,14 +220,55 @@ func set_controls_enabled(enabled: bool) -> void:
 		# Evita que la tecla que cerró el diálogo dispare un salto en el mismo frame.
 		_control_grace_timer = CONTROL_GRACE_TIME
 	else:
-		_set_bubble(false, true)
+		virtual_move_input = Vector2.ZERO
 
 
 func are_controls_enabled() -> bool:
 	return _controls_enabled
 
 
+## true cuando el HUD táctil está activo (móvil real o simulado).
+func is_touch_ui() -> bool:
+	return _is_touch_ui()
+
+
+func _is_touch_ui() -> bool:
+	var controls: Node = get_node_or_null(^"MobileControls")
+	return controls != null and controls.has_method("is_active") and bool(controls.call("is_active"))
+
+
+## Movimiento del joystick virtual (x lateral, y adelante/atrás en pantalla).
+func set_virtual_move_input(value: Vector2) -> void:
+	virtual_move_input = value.limit_length(1.0)
+
+
+## Giro de cámara por arrastre táctil, con la misma sensibilidad que el ratón.
+func add_look_input(relative: Vector2) -> void:
+	if not _controls_enabled:
+		return
+	_yaw -= relative.x * mouse_sensitivity
+	var pitch_delta: float = relative.y * mouse_sensitivity
+	_pitch += pitch_delta if invert_y else -pitch_delta
+	_apply_camera_rotation()
+
+
+## Salto del botón táctil: usa el mismo buffer que la tecla.
+func press_jump() -> void:
+	if not _controls_enabled or _control_grace_timer > 0.0:
+		return
+	_jump_buffer_timer = jump_buffer_time
+
+
+## Al soltar el botón táctil se aplica el mismo corte de salto variable.
+func release_jump() -> void:
+	if _controls_enabled and velocity.y > 0.0:
+		velocity.y *= jump_cut_multiplier
+
+
 func set_mouse_captured(captured: bool) -> void:
+	if _is_touch_ui():
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		return
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if captured else Input.MOUSE_MODE_VISIBLE
 
 
@@ -247,6 +287,8 @@ func release_mouse() -> void:
 ## Lo llama SettingsMenu al cerrar: recupera el ratón aunque viniera de una transición.
 func request_mouse_capture() -> void:
 	_user_released_mouse = false
+	if _is_touch_ui():
+		return
 	set_mouse_captured(true)
 	if is_node_ready() and _mouse_hint != null:
 		_mouse_hint.visible = false
@@ -256,7 +298,7 @@ func request_mouse_capture() -> void:
 func set_mouse_hint_enabled(enabled: bool) -> void:
 	_mouse_hint_enabled = enabled
 	if is_node_ready() and _mouse_hint != null:
-		_mouse_hint.visible = enabled and not is_mouse_captured()
+		_mouse_hint.visible = enabled and not is_mouse_captured() and not _is_touch_ui()
 
 
 ## Aplica los ajustes guardados por SettingsMenu. La cámara es siempre en primera persona.
@@ -281,14 +323,13 @@ func place_at(spawn: Transform3D) -> void:
 
 
 ## Aplica daño desde una posición. Devuelve true si el daño se aplicó.
-## La burbuja protege de todo; sin burbuja el golpe resta salud directamente.
 func take_damage(amount: int, source_position: Vector3) -> bool:
 	# Modo Fácil: Steven es invulnerable. El peligro solo produce destello/sonido.
 	var game_manager: Node = get_node_or_null("/root/GameManager")
 	if game_manager != null and int(game_manager.get(&"difficulty")) == 0:
 		block_hazard(source_position)
 		return false
-	if _respawn_pending or _invulnerable_timer > 0.0 or is_bubble_active:
+	if _respawn_pending or _invulnerable_timer > 0.0:
 		return false
 	var to_source: Vector3 = source_position - global_position
 	to_source.y = 0.0
@@ -304,7 +345,7 @@ func take_damage(amount: int, source_position: Vector3) -> bool:
 	return true
 
 
-## Empuje externo sin daño (p. ej. la bola gigante rebotando contra la burbuja).
+## Empuje externo sin daño adicional (hachas, rebotes de trampas).
 func apply_knockback(impulse: Vector3) -> void:
 	if _respawn_pending:
 		return
@@ -434,7 +475,7 @@ func _handle_jump_input() -> void:
 		return
 	if Input.is_action_just_pressed(&"jump"):
 		_jump_buffer_timer = jump_buffer_time
-	if _jump_buffer_timer > 0.0 and _coyote_timer > 0.0 and not is_bubble_active:
+	if _jump_buffer_timer > 0.0 and _coyote_timer > 0.0:
 		var boost: float = 1.0
 		if enable_combo_jumps:
 			if _combo_timer <= 0.0 or _jump_chain >= 3:
@@ -459,16 +500,12 @@ func _handle_jump_input() -> void:
 
 func _apply_gravity(delta: float, on_floor: bool) -> void:
 	if not on_floor:
-		var multiplier: float = gravity_multiplier * (bubble_gravity_multiplier if is_bubble_active else 1.0)
-		velocity.y -= _gravity * multiplier * delta
-	var fall_cap: float = bubble_max_fall_speed if is_bubble_active else max_fall_speed
-	velocity.y = maxf(velocity.y, -fall_cap)
+		velocity.y -= _gravity * gravity_multiplier * delta
+	velocity.y = maxf(velocity.y, -max_fall_speed)
 
 
 func _apply_horizontal(move_dir: Vector3, delta: float, on_floor: bool) -> void:
 	var speed: float = move_speed
-	if is_bubble_active:
-		speed *= bubble_speed_multiplier
 	var has_input: bool = move_dir.length_squared() > 0.0001
 	var accel: float
 	if on_floor:
@@ -589,15 +626,10 @@ func _trigger_flip(degrees: float, duration: float) -> void:
 
 # --- Habilidades -------------------------------------------------------------
 
-func _handle_ability_input() -> void:
-	if Input.is_action_just_pressed(&"bubble"):
-		_set_bubble(not is_bubble_active, true)
-
-
 ## Bloqueo de guion (Modo Fácil): el peligro toca a Steven y solo produce
 ## destello/sonido, sin quitar salud ni reiniciar la sala.
 func block_hazard(source_position: Vector3) -> void:
-	if _respawn_pending or is_bubble_active:
+	if _respawn_pending:
 		return
 	_play_sfx(_hurt_sfx)
 	_spawn_block_flash(source_position)
@@ -616,18 +648,6 @@ func _spawn_block_flash(source_position: Vector3) -> void:
 	var tween: Tween = create_tween()
 	tween.tween_property(flash, "light_energy", 0.0, 0.3)
 	tween.tween_callback(flash.queue_free)
-
-
-func _set_bubble(active: bool, emit: bool) -> void:
-	var changed: bool = active != is_bubble_active
-	is_bubble_active = active
-	_bubble_mesh.visible = active
-	# La burbuja cambia la colisión de cápsula a esfera; la base de la esfera coincide con los pies.
-	_body_collision.set_deferred(&"disabled", active)
-	_bubble_collision.set_deferred(&"disabled", not active)
-	if changed and emit:
-		_play_sfx(_bubble_sfx)
-		ability_used.emit(ABILITY_BUBBLE, active)
 
 
 func _play_sfx(player: AudioStreamPlayer3D) -> void:

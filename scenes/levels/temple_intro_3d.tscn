@@ -612,7 +612,7 @@ theme_override_colors/font_color = Color(1, 1, 1, 0.75)
 theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.15, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 15
-text = "WASD moverse  ·  Ratón cámara  ·  Espacio saltar  ·  K burbuja  ·  E interactuar  ·  Esc soltar ratón"
+text = "WASD moverse  ·  Ratón cámara  ·  Espacio saltar  ·  E interactuar  ·  Esc configuración"
 
 [node name="DialogueBox" parent="." unique_id=1271306080 instance=ExtResource("3_dialogue")]
 

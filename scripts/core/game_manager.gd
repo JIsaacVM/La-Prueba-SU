@@ -19,6 +19,7 @@ const MAIN_MENU_SCENE: String = "res://scenes/ui/main_menu.tscn"
 # Bloque 5: agregar aquí la ruta de la pasarela final.
 const RELOAD_FADE_TIME: float = 0.18
 const STAR_TRANSITION_SCENE: PackedScene = preload("res://scenes/ui/star_transition.tscn")
+const LOADING_SCENE: PackedScene = preload("res://scenes/ui/loading_screen.tscn")
 const GAME_OVER_SCENE: PackedScene = preload("res://scenes/ui/game_over_overlay.tscn")
 
 const DIFFICULTY_EASY: int = 0
@@ -29,8 +30,14 @@ const DIFFICULTY_IMPOSSIBLE: int = 2
 const MEDIUM_STARTING_LIVES: int = 3
 const IMPOSSIBLE_STARTING_LIVES: int = 2
 
+## Daño de cada golpe de trampa (fuego, hachas, mazos) según la dificultad.
+## Steven tiene 100 de salud: en Media aguanta 5 golpes; en Difícil, 3.
+const MEDIUM_HAZARD_DAMAGE: int = 20
+const IMPOSSIBLE_HAZARD_DAMAGE: int = 35
+
 var current_room_path: String = ""
-## Dificultad elegida en el menú principal (0 = Fácil, 1 = Media, 2 = Imposible).
+## Dificultad elegida en el menú principal (0 = Fácil, 1 = Media, 2 = Difícil).
+## Internamente el nivel 2 conserva el nombre histórico "Imposible" (DIFFICULTY_IMPOSSIBLE).
 var difficulty: int = DIFFICULTY_EASY
 ## Vidas restantes de la partida. Se conservan entre salas; en Fácil vale 0.
 var lives: int = 0
@@ -124,16 +131,25 @@ func reload_current_room() -> void:
 	_run_fade_reload()
 
 
-## Estrella negra se cierra -> cambia la escena -> la estrella se abre sobre la nueva sala.
+## Estrella negra se cierra -> pantalla de carga -> nueva sala -> estrella se abre.
+## La sala se carga en un hilo aparte para que la Pantalla de Carga siga animada.
 func _run_star_transition(room_path: String) -> void:
-	await _star_transition.cover()
-	var err: Error = get_tree().change_scene_to_file(room_path)
-	if err != OK:
-		push_error("GameManager: error %d al cambiar a '%s'." % [err, room_path])
-	await _wait_scene_swap()
+	await _star_transition.cover(0.45)
+	var loading: LoadingScreen = LOADING_SCENE.instantiate() as LoadingScreen
+	if loading == null:
+		var err: Error = get_tree().change_scene_to_file(room_path)
+		if err != OK:
+			push_error("GameManager: error %d al cambiar a '%s'." % [err, room_path])
+		await _wait_scene_swap()
+		_is_changing_room = false
+		_death_handling = false
+		await _star_transition.reveal(0.45)
+		return
+	add_child(loading)
+	await loading.load_room(room_path)
 	_is_changing_room = false
 	_death_handling = false
-	await _star_transition.reveal()
+	await _star_transition.reveal(0.45)
 
 
 ## Fundido negro rápido para el reintento (no interrumpe el ritmo del juego).
@@ -207,13 +223,30 @@ func get_difficulty_name() -> String:
 		DIFFICULTY_EASY:
 			return "Fácil"
 		DIFFICULTY_IMPOSSIBLE:
-			return "Imposible"
+			return "Difícil"
 		_:
 			return "Media"
 
 
 func is_easy_mode() -> bool:
 	return difficulty == DIFFICULTY_EASY
+
+
+## Daño base de una trampa en la dificultad actual. En Fácil es 0: los peligros
+## solo destellan y Steven nunca pierde salud.
+func get_hazard_damage() -> int:
+	match difficulty:
+		DIFFICULTY_MEDIUM:
+			return MEDIUM_HAZARD_DAMAGE
+		DIFFICULTY_IMPOSSIBLE:
+			return IMPOSSIBLE_HAZARD_DAMAGE
+		_:
+			return 0
+
+
+## true en Android/iOS (o cualquier build con la feature "mobile").
+func is_mobile_device() -> bool:
+	return OS.has_feature("mobile") or OS.get_name() == "Android" or OS.get_name() == "iOS"
 
 
 ## En Fácil no se muestra salud ni contador de vidas (Steven es invulnerable).

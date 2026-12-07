@@ -118,10 +118,14 @@ func set_enabled(enabled: bool) -> void:
 
 
 func show_prompt(index: int, total: int) -> void:
+	var touch: bool = GameManager.is_mobile_device()
 	if total <= 0:
-		_prompt.text = "E: oír la melodía"
+		_prompt.text = "Toca E: oír la melodía" if touch else "E: oír la melodía"
 		return
-	_prompt.text = "Pisa el cuadro  %d / %d   ·   E: repetir" % [index + 1, total]
+	if touch:
+		_prompt.text = "Pisa el cuadro  %d / %d   ·   Toca E: repetir" % [index + 1, total]
+	else:
+		_prompt.text = "Pisa el cuadro  %d / %d   ·   E: repetir" % [index + 1, total]
 
 
 func is_player_inside() -> bool:

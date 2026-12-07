@@ -108,10 +108,15 @@ var _reset_tween: Tween
 @onready var _toast_label: Label = $Hud/ToastLabel
 
 
+const LEVEL_MUSIC: AudioStream = preload("res://assets/audio/music/nivel_2.ogg")
+
+
 func _ready() -> void:
 	GameManager.set_current_room(scene_file_path)
+	AudioManager.play_music(LEVEL_MUSIC)
 	var attempt: int = GameManager.increment_experience(&"pearl_attempts")
 	_easy_mode = GameManager.difficulty == GameManager.DIFFICULTY_EASY
+	_apply_axe_difficulty()
 	_steven.place_at(GameManager.get_spawn_transform(_spawn_point.global_transform))
 	_door_hinge.rotation.y = 0.0
 	_configure_bursts()
@@ -304,11 +309,15 @@ func _on_hint_timeout() -> void:
 func _on_tile_stepped(tile: PathPuzzleTile) -> void:
 	if _phase != Phase.PATH or _dialogue.is_active() or _resetting:
 		return
-	# Modo Fácil: cualquier baldosa de la última fila completa el puzle al instante,
-	# sin importar el orden ni la secuencia.
+	# Modo Fácil: cualquier baldosa responde con luz y sonido, aunque no sea del
+	# camino. Si además es de la última fila, el puzle se completa al instante.
 	if _easy_mode:
+		if is_demo_playing:
+			_cancel_demo_loop(true)
 		if tile.grid_row >= _last_row:
 			_complete_easy_puzzle(tile)
+		else:
+			tile.flash_step()
 		return
 	if is_demo_playing:
 		# Solo pisar la #1 entrega el control al jugador y corta el bucle por completo.
@@ -353,6 +362,7 @@ func _register_mistake(tile: PathPuzzleTile) -> void:
 func _complete_easy_puzzle(tile: PathPuzzleTile) -> void:
 	_cancel_demo_loop(false)
 	_hint_timer.stop()
+	tile.play_note()
 	tile.mark_done()
 	for path_tile: PathPuzzleTile in _path_tiles:
 		if path_tile != tile:
@@ -401,13 +411,15 @@ func _restore_stairs() -> void:
 	GameManager.set_checkpoint(_stairs_respawn.global_transform)
 
 
-## En Modo Fácil las hachas siguen oscilando, pero su área de daño y empuje
-## queda desactivada. En Medio/Imposible conservan el golpe real.
+## Ajusta el daño de las hachas a la dificultad. En Modo Fácil siguen oscilando,
+## pero su área de daño y empuje queda desactivada; en Media/Difícil golpean
+## con el daño base de GameManager (20/35).
 func _apply_axe_difficulty() -> void:
-	if not _easy_mode:
-		return
+	var damage: int = GameManager.get_hazard_damage()
 	for axe: SwingingAxe in _axes:
-		axe.set_damage_enabled(false)
+		axe.damage = damage
+		if _easy_mode:
+			axe.set_damage_enabled(false)
 
 
 func _on_steven_respawn_requested() -> void:
@@ -595,9 +607,10 @@ func _refresh_objective() -> void:
 		return
 	match _phase:
 		Phase.PATH:
+			var repeat_hint: String = "botón E" if GameManager.is_mobile_device() else "E"
 			_set_objective(
-				"Sigue las baldosas iluminadas: %d / %d  ·  E para repetir."
-				% [mini(_path_index + 1, _path_tiles.size()), _path_tiles.size()]
+				"Sigue las baldosas iluminadas: %d / %d  ·  %s para repetir."
+				% [mini(_path_index + 1, _path_tiles.size()), _path_tiles.size(), repeat_hint]
 			)
 		Phase.STAIRS:
 			_set_objective("Sube la escalera esquivando las hachas.", 5.0)

@@ -1,25 +1,156 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/settings_menu.gd" id="1_settings"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_settings_panel"]
-content_margin_left = 30.0
-content_margin_top = 26.0
-content_margin_right = 30.0
-content_margin_bottom = 24.0
-bg_color = Color(0.12, 0.08, 0.2, 0.98)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(1, 0.65, 0.85, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
-shadow_color = Color(0, 0, 0, 0.6)
-shadow_size = 16
-shadow_offset = Vector2(0, 6)
+[sub_resource type="Gradient" id="Gradient_glow"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 0.45, 0.86, 0.32, 1, 0.4, 0.82, 0.12, 1, 0.55, 0.9, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_glow"]
+gradient = SubResource("Gradient_glow")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="SystemFont" id="SystemFont_display"]
+font_names = PackedStringArray("Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", "Verdana")
+font_weight = 800
+
+[sub_resource type="SystemFont" id="SystemFont_body"]
+font_names = PackedStringArray("Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", "Verdana")
+font_weight = 600
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_crystal"]
+content_margin_left = 34.0
+content_margin_top = 28.0
+content_margin_right = 34.0
+content_margin_bottom = 28.0
+bg_color = Color(0.28, 0.16, 0.36, 0.45)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.549, 0.922, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(1, 0.5, 0.9, 0.55)
+shadow_size = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_normal"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.72, 0.12, 0.62, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.86, 0.96, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(1, 0.35, 0.82, 0.4)
+shadow_size = 8
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_hover"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.851, 0.149, 0.663, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.95, 0.99, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(1, 0.45, 0.88, 0.6)
+shadow_size = 14
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_pressed"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.557, 0.141, 0.667, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.82, 0.96, 0.9)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(1, 0.3, 0.78, 0.35)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_focus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.9)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider"]
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.13, 0.06, 0.2, 0.8)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.6, 0.92, 0.6)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_grabber_area"]
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.851, 0.149, 0.663, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+shadow_color = Color(1, 0.4, 0.86, 0.55)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_grabber_area_highlight"]
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(1, 0.35, 0.8, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+shadow_color = Color(1, 0.45, 0.9, 0.7)
+shadow_size = 8
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_divider"]
+color = Color(1, 0.65, 0.92, 0.32)
+thickness = 1
 
 [node name="SettingsMenu" type="CanvasLayer"]
 layer = 100
@@ -38,7 +169,27 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.02, 0.01, 0.05, 0.78)
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.01, 0.08, 0.78)
+
+[node name="Glow" type="TextureRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -620.0
+offset_top = -480.0
+offset_right = 620.0
+offset_bottom = 480.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_glow")
+expand_mode = 1
+stretch_mode = 0
 
 [node name="Panel" type="PanelContainer" parent="Root"]
 layout_mode = 1
@@ -47,41 +198,68 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -280.0
-offset_top = -280.0
-offset_right = 280.0
-offset_bottom = 280.0
+offset_left = -310.0
+offset_top = -338.0
+offset_right = 310.0
+offset_bottom = 338.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_settings_panel")
+theme_override_styles/panel = SubResource("StyleBoxFlat_crystal")
 
 [node name="VBox" type="VBoxContainer" parent="Root/Panel"]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 10
+alignment = 1
 
 [node name="Title" type="Label" parent="Root/Panel/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.86, 0.95, 1)
-theme_override_colors/font_outline_color = Color(0.25, 0.08, 0.25, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 34
-text = "Configuración"
+theme_override_colors/font_color = Color(1, 0.66, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.851, 0.294, 0.627, 1)
+theme_override_colors/font_shadow_color = Color(0.42, 0.12, 0.32, 0.45)
+theme_override_constants/outline_size = 8
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/shadow_outline_size = 3
+theme_override_fonts/font = SubResource("SystemFont_display")
+theme_override_font_sizes/font_size = 40
+text = "PAUSA"
 horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Root/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.99, 1)
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 17
+text = "Ajustes de la prueba"
+horizontal_alignment = 1
+
+[node name="Divider" type="HSeparator" parent="Root/Panel/VBox"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_divider")
 
 [node name="InvertY" type="CheckButton" parent="Root/Panel/VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.94, 0.99, 1)
+theme_override_colors/font_hover_color = Color(1, 0.78, 0.94, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.78, 0.94, 1)
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 18
 text = "Invertir eje vertical del ratón"
 
 [node name="SensitivityValue" type="Label" parent="Root/Panel/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.92, 0.84, 1, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.98, 0.84, 0.95, 1)
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 16
 text = "Sensibilidad: 0.0025"
 
 [node name="Sensitivity" type="HSlider" parent="Root/Panel/VBox"]
-custom_minimum_size = Vector2(0, 28)
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+theme_override_styles/slider = SubResource("StyleBoxFlat_slider")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_grabber_area")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_grabber_area_highlight")
 min_value = 0.0005
 max_value = 0.006
 step = 0.0001
@@ -89,13 +267,17 @@ value = 0.0025
 
 [node name="VolumeValue" type="Label" parent="Root/Panel/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.92, 0.84, 1, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.98, 0.84, 0.95, 1)
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 16
 text = "Volumen: 100 %"
 
 [node name="Volume" type="HSlider" parent="Root/Panel/VBox"]
-custom_minimum_size = Vector2(0, 28)
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+theme_override_styles/slider = SubResource("StyleBoxFlat_slider")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_grabber_area")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_grabber_area_highlight")
 min_value = 0.0
 max_value = 1.0
 step = 0.05
@@ -103,13 +285,53 @@ value = 1.0
 
 [node name="Hint" type="Label" parent="Root/Panel/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.8, 0.72, 0.9, 1)
-theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.92, 0.78, 0.9, 1)
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 14
 text = "ESC / Start: volver al juego"
 horizontal_alignment = 1
 
 [node name="CloseButton" type="Button" parent="Root/Panel/VBox"]
-custom_minimum_size = Vector2(0, 48)
+custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "Volver al juego"
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.36, 0.04, 0.28, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("SystemFont_display")
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_button_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
+text = "Reanudar"
+
+[node name="RestartButton" type="Button" parent="Root/Panel/VBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.36, 0.04, 0.28, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("SystemFont_display")
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_button_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
+text = "Reiniciar nivel"
+
+[node name="MenuButton" type="Button" parent="Root/Panel/VBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.36, 0.04, 0.28, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("SystemFont_display")
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_button_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
+text = "Volver al menú principal"

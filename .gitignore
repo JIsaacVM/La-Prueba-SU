@@ -1,3 +1,18 @@
-# Godot 4+ specific ignores
+# Carpetas internas de Godot 4
 .godot/
-/android/
+
+# Carpetas de Godot 3 (por si acaso)
+.import/
+
+# Archivos de exportación y compilación
+builds/
+export/
+*.exe
+*.apk
+*.aab
+*.pck
+*.zip
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db

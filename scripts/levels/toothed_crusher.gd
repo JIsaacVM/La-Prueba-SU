@@ -36,7 +36,7 @@ enum State { WAIT_TOP, DOWN, WAIT_BOTTOM, UP, HOLD_SAFE, LIFT_SAFE }
 @export var safety_clearance: float = 1.55
 ## Sin amaño: true = aplasta y manda a reintentar; false = quita `damage`.
 @export var crush_instantly: bool = true
-@export var damage: int = 5
+@export var damage: int = 20
 
 var _state: State = State.WAIT_TOP
 var _timer: float = 0.0

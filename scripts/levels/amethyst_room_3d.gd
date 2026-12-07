@@ -51,7 +51,6 @@ var _toast_tween: Tween
 @onready var _steven: Steven3D = $Steven3D
 @onready var _spawn_point: Marker3D = $SpawnPoint
 @onready var _boulder: GiantBoulder = $GiantBoulder
-@onready var _boulder_path: Path3D = $BoulderPath
 @onready var _easy_gap_bridge: CSGBox3D = $EasyGapBridge
 @onready var _easy_void_bridge: CSGBox3D = $EasyVoidBridge
 @onready var _void_zone: Area3D = $VoidZone
@@ -69,8 +68,12 @@ var _toast_tween: Tween
 @onready var _toast_label: Label = $Hud/ToastLabel
 
 
+const LEVEL_MUSIC: AudioStream = preload("res://assets/audio/music/nive_1.ogg")
+
+
 func _ready() -> void:
 	GameManager.set_current_room(scene_file_path)
+	AudioManager.play_music(LEVEL_MUSIC)
 	var attempt: int = GameManager.increment_experience(&"amethyst_attempts")
 	_steven.place_at(GameManager.get_spawn_transform(_spawn_point.global_transform))
 	_apply_difficulty()
@@ -109,6 +112,8 @@ func is_easy_mode() -> bool:
 
 ## Aplica la dificultad elegida en el menú. En Fácil la bola persigue sin dañar
 ## y aparecen dos pisos invisibles sobre el hueco y el vacío de las rocas.
+## Esos pisos usan la capa "easy_floor": sostienen a Steven, pero el rayo de
+## suelo de la bola (máscara "world") los ignora y cae al vacío al llegar.
 func _apply_difficulty() -> void:
 	_easy_mode = GameManager.difficulty == GameManager.DIFFICULTY_EASY
 	if _easy_gap_bridge != null:
@@ -116,11 +121,6 @@ func _apply_difficulty() -> void:
 	if _easy_void_bridge != null:
 		_easy_void_bridge.use_collision = _easy_mode
 	_boulder.set_harmless(_easy_mode)
-	if _easy_mode and _boulder_path != null and _boulder_path.curve != null:
-		# La bola no debe perseguir el tramo final del camino, que se desvía al vacío.
-		_boulder.safe_max_offset = _boulder_path.curve.get_closest_offset(
-			_boulder_path.to_local(Vector3(53.0, 0.0, 5.2497444))
-		)
 
 
 # --- Flujo -------------------------------------------------------------------

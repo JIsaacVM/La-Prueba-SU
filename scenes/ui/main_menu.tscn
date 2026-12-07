@@ -1,56 +1,229 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://scripts/ui/sparkle_layer.gd" id="2_sparkles"]
+[ext_resource type="Script" path="res://scripts/ui/hex_button.gd" id="3_hex"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBox_panel"]
-content_margin_left = 48.0
-content_margin_top = 38.0
-content_margin_right = 48.0
-content_margin_bottom = 38.0
-bg_color = Color(0.08, 0.04, 0.14, 0.94)
+[sub_resource type="Gradient" id="Gradient_bg"]
+offsets = PackedFloat32Array(0, 0.38, 0.72, 1)
+colors = PackedColorArray(0.58, 0.79, 0.97, 1, 0.72, 0.94, 0.91, 1, 0.99, 0.79, 0.92, 1, 0.6, 0.43, 0.8, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bg"]
+gradient = SubResource("Gradient_bg")
+width = 512
+height = 512
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0.82, 1)
+
+[sub_resource type="Gradient" id="Gradient_wash"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 0.58, 0.87, 0.42, 0.98, 0.52, 0.86, 0.16, 1, 0.65, 0.92, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wash"]
+gradient = SubResource("Gradient_wash")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="SystemFont" id="SystemFont_display"]
+font_names = PackedStringArray("Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", "Verdana")
+font_weight = 800
+
+[sub_resource type="SystemFont" id="SystemFont_body"]
+font_names = PackedStringArray("Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", "Verdana")
+font_weight = 600
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_crystal"]
+content_margin_left = 38.0
+content_margin_top = 30.0
+content_margin_right = 38.0
+content_margin_bottom = 30.0
+bg_color = Color(0.28, 0.16, 0.36, 0.45)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.85, 0.35, 0.72, 1)
-corner_radius_top_left = 28
-corner_radius_top_right = 28
-corner_radius_bottom_right = 28
-corner_radius_bottom_left = 28
-shadow_color = Color(0, 0, 0, 0.55)
-shadow_size = 24
+border_color = Color(1, 0.549, 0.922, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(1, 0.5, 0.9, 0.55)
+shadow_size = 14
 
-[sub_resource type="StyleBoxFlat" id="StyleBox_button"]
-content_margin_left = 24.0
-content_margin_top = 12.0
-content_margin_right = 24.0
-content_margin_bottom = 12.0
-bg_color = Color(0.55, 0.18, 0.52, 1)
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_divider"]
+color = Color(1, 0.65, 0.92, 0.32)
+thickness = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_arrow_normal"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 1, 1, 0.04)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_arrow_hover"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 0.55, 0.92, 0.2)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(1, 0.7, 0.9, 1)
-corner_radius_top_left = 14
-corner_radius_top_right = 14
-corner_radius_bottom_right = 14
-corner_radius_bottom_left = 14
+border_color = Color(1, 0.82, 0.97, 0.7)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(1, 0.5, 0.9, 0.35)
+shadow_size = 8
 
-[sub_resource type="StyleBoxFlat" id="StyleBox_button_hover"]
-content_margin_left = 24.0
-content_margin_top = 12.0
-content_margin_right = 24.0
-content_margin_bottom = 12.0
-bg_color = Color(0.72, 0.26, 0.66, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_arrow_pressed"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 0.36, 0.82, 0.34)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(1, 0.85, 0.97, 1)
-corner_radius_top_left = 14
-corner_radius_top_right = 14
-corner_radius_bottom_right = 14
-corner_radius_bottom_left = 14
+border_color = Color(1, 0.92, 0.99, 0.9)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_play_normal"]
+content_margin_left = 24.0
+content_margin_top = 14.0
+content_margin_right = 24.0
+content_margin_bottom = 14.0
+bg_color = Color(0.851, 0.149, 0.663, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.86, 0.96, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+shadow_color = Color(1, 0.35, 0.82, 0.55)
+shadow_size = 14
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_play_hover"]
+content_margin_left = 24.0
+content_margin_top = 14.0
+content_margin_right = 24.0
+content_margin_bottom = 14.0
+bg_color = Color(0.91, 0.247, 0.745, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.95, 0.99, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+shadow_color = Color(1, 0.45, 0.88, 0.7)
+shadow_size = 20
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_play_pressed"]
+content_margin_left = 24.0
+content_margin_top = 14.0
+content_margin_right = 24.0
+content_margin_bottom = 14.0
+bg_color = Color(0.557, 0.141, 0.667, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.82, 0.96, 0.9)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+shadow_color = Color(1, 0.3, 0.78, 0.4)
+shadow_size = 8
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_play_focus"]
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 0.88)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_play_disabled"]
+content_margin_left = 24.0
+content_margin_top = 14.0
+content_margin_right = 24.0
+content_margin_bottom = 14.0
+bg_color = Color(0.46, 0.35, 0.49, 0.75)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.93, 0.85, 0.95, 0.45)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar"]
+content_margin_left = 20.0
+content_margin_top = 9.0
+content_margin_right = 20.0
+content_margin_bottom = 9.0
+bg_color = Color(0.18, 0.09, 0.26, 0.62)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.55, 0.92, 0.55)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(1, 0.5, 0.9, 0.3)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_keycap"]
+content_margin_left = 5.0
+content_margin_top = 2.0
+content_margin_right = 5.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 1, 1, 0.14)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.84, 0.96, 0.7)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -61,85 +234,357 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.035, 0.02, 0.07, 1)
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_bg")
+expand_mode = 1
+stretch_mode = 6
 
-[node name="Glow" type="ColorRect" parent="."]
+[node name="Wash" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -980.0
+offset_top = -520.0
+offset_right = 220.0
+offset_bottom = 520.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_wash")
+expand_mode = 1
+
+[node name="Sparkles" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.22, 0.08, 0.3, 0.35)
+mouse_filter = 2
+script = ExtResource("2_sparkles")
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Header" type="MarginContainer" parent="."]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = 10
 anchor_right = 1.0
-anchor_bottom = 1.0
+offset_top = 22.0
+offset_bottom = 176.0
 grow_horizontal = 2
-grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_right = 40
 
-[node name="Panel" type="PanelContainer" parent="Center"]
-custom_minimum_size = Vector2(660, 0)
+[node name="HeaderBox" type="VBoxContainer" parent="Header"]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBox_panel")
+theme_override_constants/separation = -6
+alignment = 1
 
-[node name="VBox" type="VBoxContainer" parent="Center/Panel"]
+[node name="Title" type="Label" parent="Header/HeaderBox"]
 layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="Title" type="Label" parent="Center/Panel/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.72, 0.92, 1)
-theme_override_colors/font_outline_color = Color(0.18, 0.04, 0.2, 1)
+theme_override_colors/font_color = Color(1, 0.62, 0.886, 1)
+theme_override_colors/font_outline_color = Color(0.851, 0.294, 0.627, 1)
+theme_override_colors/font_shadow_color = Color(0.42, 0.12, 0.32, 0.45)
 theme_override_constants/outline_size = 10
-theme_override_font_sizes/font_size = 40
-text = "La Prueba 3D - Steven Universe"
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/shadow_outline_size = 4
+theme_override_fonts/font = SubResource("SystemFont_display")
+theme_override_font_sizes/font_size = 68
+text = "LA PRUEBA 3D"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Header/HeaderBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.227, 0.141, 0.286, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 26
+text = "STEVEN UNIVERSE"
+horizontal_alignment = 1
+
+[node name="SidePanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -600.0
+offset_top = -200.0
+offset_right = -64.0
+offset_bottom = 260.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_crystal")
+
+[node name="PanelBox" type="VBoxContainer" parent="SidePanel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Intro" type="Label" parent="SidePanel/PanelBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.98, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.08, 0.26, 0.8)
+theme_override_constants/outline_size = 4
+theme_override_constants/line_spacing = 2
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 21
+text = "Elige la dificultad
+y empieza la prueba."
+horizontal_alignment = 1
+
+[node name="Divider" type="HSeparator" parent="SidePanel/PanelBox"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_divider")
+
+[node name="DifficultyLabel" type="Label" parent="SidePanel/PanelBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.73, 0.9, 1)
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 16
+text = "DIFICULTAD"
+horizontal_alignment = 1
+
+[node name="Selector" type="HBoxContainer" parent="SidePanel/PanelBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="LeftButton" type="Button" parent="SidePanel/PanelBox/Selector"]
+custom_minimum_size = Vector2(58, 62)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.227, 0.141, 0.286, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("SystemFont_display")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_arrow_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_arrow_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_arrow_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_arrow_hover")
+text = "<"
+
+[node name="DifficultyButton" type="BaseButton" parent="SidePanel/PanelBox/Selector"]
+custom_minimum_size = Vector2(252, 64)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+tooltip_text = "Cambiar dificultad"
+script = ExtResource("3_hex")
+label_text = "Fácil"
+
+[node name="RightButton" type="Button" parent="SidePanel/PanelBox/Selector"]
+custom_minimum_size = Vector2(58, 62)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.227, 0.141, 0.286, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("SystemFont_display")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_arrow_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_arrow_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_arrow_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_arrow_hover")
+text = ">"
+
+[node name="PlayButton" type="Button" parent="SidePanel/PanelBox"]
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.36, 0.04, 0.28, 0.9)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("SystemFont_display")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("StyleBoxFlat_play_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_play_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_play_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_play_focus")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_play_disabled")
+text = "JUGAR"
+
+[node name="ModeHint" type="Label" parent="SidePanel/PanelBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.82, 0.92, 0.95)
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 15
+text = "Sin daño ni contador de vidas: ideal para explorar."
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Subtitle" type="Label" parent="Center/Panel/VBox"]
+[node name="BottomBar" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -430.0
+offset_top = -78.0
+offset_right = 430.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bar")
+
+[node name="BarBox" type="HBoxContainer" parent="BottomBar"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.86, 0.8, 0.95, 1)
-theme_override_font_sizes/font_size = 20
-text = "Elige la dificultad y empieza la prueba."
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="PCControls" type="HBoxContainer" parent="BottomBar/BarBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="KeyW" type="PanelContainer" parent="BottomBar/BarBox/PCControls"]
+custom_minimum_size = Vector2(30, 28)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="Label" type="Label" parent="BottomBar/BarBox/PCControls/KeyW"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 13
+text = "W"
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="DifficultyLabel" type="Label" parent="Center/Panel/VBox"]
+[node name="KeyA" type="PanelContainer" parent="BottomBar/BarBox/PCControls"]
+custom_minimum_size = Vector2(30, 28)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.9, 1, 1)
-theme_override_font_sizes/font_size = 20
-text = "Dificultad"
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="Label" type="Label" parent="BottomBar/BarBox/PCControls/KeyA"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 13
+text = "A"
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Difficulty" type="OptionButton" parent="Center/Panel/VBox"]
-custom_minimum_size = Vector2(280, 46)
+[node name="KeyS" type="PanelContainer" parent="BottomBar/BarBox/PCControls"]
+custom_minimum_size = Vector2(30, 28)
 layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 20
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
 
-[node name="PlayButton" type="Button" parent="Center/Panel/VBox"]
-custom_minimum_size = Vector2(280, 58)
+[node name="Label" type="Label" parent="BottomBar/BarBox/PCControls/KeyS"]
 layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 26
-theme_override_styles/normal = SubResource("StyleBox_button")
-theme_override_styles/hover = SubResource("StyleBox_button_hover")
-theme_override_styles/pressed = SubResource("StyleBox_button_hover")
-theme_override_styles/focus = SubResource("StyleBox_button_hover")
-text = "Jugar"
-
-[node name="Hint" type="Label" parent="Center/Panel/VBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.72, 0.66, 0.82, 0.85)
-theme_override_font_sizes/font_size = 14
-text = "WASD para moverte  ·  Ratón para mirar  ·  Esc para configuración"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 13
+text = "S"
 horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KeyD" type="PanelContainer" parent="BottomBar/BarBox/PCControls"]
+custom_minimum_size = Vector2(30, 28)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="Label" type="Label" parent="BottomBar/BarBox/PCControls/KeyD"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 13
+text = "D"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MoveLabel" type="Label" parent="BottomBar/BarBox/PCControls"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.95, 1, 0.92)
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 15
+text = "moverse"
+
+[node name="Dot1" type="Label" parent="BottomBar/BarBox/PCControls"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.55, 0.9, 0.85)
+theme_override_font_sizes/font_size = 15
+text = "•"
+
+[node name="LookLabel" type="Label" parent="BottomBar/BarBox/PCControls"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.95, 1, 0.92)
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 15
+text = "Ratón mirar"
+
+[node name="Dot2" type="Label" parent="BottomBar/BarBox/PCControls"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.55, 0.9, 0.85)
+theme_override_font_sizes/font_size = 15
+text = "•"
+
+[node name="KeyEsc" type="PanelContainer" parent="BottomBar/BarBox/PCControls"]
+custom_minimum_size = Vector2(38, 28)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="Label" type="Label" parent="BottomBar/BarBox/PCControls/KeyEsc"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 13
+text = "Esc"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ConfigLabel" type="Label" parent="BottomBar/BarBox/PCControls"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.95, 1, 0.92)
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 15
+text = "configuración"
+
+[node name="MobileHint" type="Label" parent="BottomBar/BarBox"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.98, 1, 1)
+theme_override_colors/font_outline_color = Color(0.227, 0.141, 0.286, 0.9)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 15
+text = "Joystick izquierdo para moverte  •  Desliza a la derecha para mirar  •  Botón Pausa arriba"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

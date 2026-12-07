@@ -24,7 +24,10 @@ var _restore_mouse_on_close: bool = false
 @onready var _sensitivity_value: Label = $Root/Panel/VBox/SensitivityValue
 @onready var _volume_slider: HSlider = $Root/Panel/VBox/Volume
 @onready var _volume_value: Label = $Root/Panel/VBox/VolumeValue
+@onready var _hint: Label = $Root/Panel/VBox/Hint
 @onready var _close_button: Button = $Root/Panel/VBox/CloseButton
+@onready var _restart_button: Button = $Root/Panel/VBox/RestartButton
+@onready var _menu_button: Button = $Root/Panel/VBox/MenuButton
 
 
 func _ready() -> void:
@@ -35,10 +38,19 @@ func _ready() -> void:
 	_connect_controls()
 	_apply_all()
 	_root.visible = false
+	if _is_touch_device():
+		# En móvil no hay ratón: ocultamos sensibilidad/invertir y cambiamos la pista.
+		_invert_y_check.visible = false
+		_sensitivity_slider.visible = false
+		_sensitivity_value.visible = false
+		_hint.text = "Toca 'Reanudar' para continuar."
 
 
 func _input(event: InputEvent) -> void:
 	if not event.is_action_pressed(&"pause"):
+		return
+	# Durante una carga de sala la pausa quedaría oculta bajo la Pantalla de Carga.
+	if GameManager.is_changing_room():
 		return
 	if _open:
 		close_menu()
@@ -63,7 +75,7 @@ func apply_to_player(player: Node) -> void:
 
 
 func open_menu() -> void:
-	if _open:
+	if _open or GameManager.is_changing_room():
 		return
 	_open = true
 	_restore_mouse_on_close = _is_mouse_captured()
@@ -75,7 +87,10 @@ func open_menu() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_root.visible = true
 	get_tree().paused = true
-	_sensitivity_slider.call_deferred("grab_focus")
+	if _is_touch_device():
+		_close_button.call_deferred("grab_focus")
+	else:
+		_sensitivity_slider.call_deferred("grab_focus")
 
 
 func close_menu() -> void:
@@ -125,6 +140,29 @@ func _connect_controls() -> void:
 	_sensitivity_slider.value_changed.connect(_on_sensitivity_changed)
 	_volume_slider.value_changed.connect(_on_volume_changed)
 	_close_button.pressed.connect(close_menu)
+	_restart_button.pressed.connect(_on_restart_pressed)
+	_menu_button.pressed.connect(_on_menu_pressed)
+
+
+## Salir de la partida sin dejar el árbol en pausa ni el estado de la prueba vivo.
+func _on_menu_pressed() -> void:
+	_open = false
+	_root.visible = false
+	_restore_mouse_on_close = false
+	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	GameManager.reset_run()
+	get_tree().change_scene_to_file(GameManager.MAIN_MENU_SCENE)
+
+
+## Reintentar la sala actual desde el último checkpoint sin volver al menú.
+func _on_restart_pressed() -> void:
+	_open = false
+	_root.visible = false
+	_restore_mouse_on_close = false
+	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	GameManager.reload_current_room()
 
 
 func _sync_controls() -> void:
@@ -183,7 +221,15 @@ func _is_mouse_captured() -> bool:
 	return Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
 
 
+func _is_touch_device() -> bool:
+	return OS.has_feature("mobile") or OS.get_name() == "Android" or OS.get_name() == "iOS"
+
+
 func _capture_mouse() -> void:
+	# En Android el cursor debe seguir visible y nunca capturarse.
+	if _is_touch_device():
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		return
 	var player: Node = _first_player()
 	if player != null and player.has_method("request_mouse_capture"):
 		player.call("request_mouse_capture")

@@ -62,8 +62,12 @@ var _switch_stream: AudioStreamWAV
 @onready var _menu_button: Button = $Hud/EndingPanel/VBox/MenuButton
 
 
+const FINAL_MUSIC: AudioStream = preload("res://assets/audio/music/final.ogg")
+
+
 func _ready() -> void:
 	GameManager.set_current_room(scene_file_path)
+	AudioManager.play_music(FINAL_MUSIC)
 	GameManager.log_experience(&"final_stage_reached", true)
 	_steven.place_at(GameManager.get_spawn_transform(_spawn_point.global_transform))
 	# Movimiento bloqueado solo durante el murmullo inicial; se libera al terminar.

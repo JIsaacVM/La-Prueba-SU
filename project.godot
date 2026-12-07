@@ -20,6 +20,8 @@ config/icon="res://icon.svg"
 
 GameManager="*res://scripts/core/game_manager.gd"
 SettingsMenu="*res://scenes/ui/settings_menu.tscn"
+AudioManager="*res://autoloads/audio_manager.gd"
+CollectibleHelp="*res://scenes/ui/collectible_help.tscn"
 
 [display]
 
@@ -27,6 +29,7 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/handheld/orientation=4
 
 [input]
 
@@ -94,8 +97,17 @@ pause={
 3d_physics/layer_2="player"
 3d_physics/layer_3="hazards"
 3d_physics/layer_4="interactables"
+3d_physics/layer_5="easy_floor"
 3d_physics/layer_6="triggers"
 
 [physics]
 
 common/physics_interpolation=true
+
+[rendering]
+
+textures/vram_compression/import_etc2_astc=true
+lights_and_shadows/directional_shadow/size=2048
+lights_and_shadows/directional_shadow/size.mobile=1024
+lights_and_shadows/positional_shadow/atlas_size.mobile=1024
+anti_aliasing/quality/msaa_3d.mobile=0

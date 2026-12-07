@@ -42,6 +42,7 @@ var _material: StandardMaterial3D
 var _state: TileState = TileState.IDLE
 var _pulse_tween: Tween
 var _flash_tween: Tween
+var _step_tween: Tween
 
 @onready var _surface: MeshInstance3D = $Surface
 @onready var _area: Area3D = $Area
@@ -91,6 +92,17 @@ func mark_done() -> void:
 func flash_wrong() -> void:
 	_set_state(TileState.WRONG, false)
 	_flash_to(wrong_energy, 1.5, 0.35)
+
+
+## Modo Fácil: cualquier baldosa responde con luz y sonido aunque no sea del camino.
+func flash_step(hold: float = 0.55) -> void:
+	if _step_tween != null:
+		_step_tween.kill()
+		_step_tween = null
+	hint()
+	_step_tween = create_tween()
+	_step_tween.tween_interval(maxf(hold, 0.1))
+	_step_tween.tween_callback(reset_tile)
 
 
 func reset_tile() -> void:
